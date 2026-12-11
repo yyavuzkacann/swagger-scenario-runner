@@ -1,0 +1,19 @@
+{
+  "name": "POST /pet - body eksik",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "POST /pet",
+      "method": "POST",
+      "path": "/pet",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          415,
+          422
+        ]
+      }
+    }
+  ]
+}

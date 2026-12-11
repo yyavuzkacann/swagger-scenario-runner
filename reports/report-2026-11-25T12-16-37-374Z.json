@@ -1,0 +1,2256 @@
+{
+  "specUrl": "https://fakerestapi.azurewebsites.net/swagger/v1/swagger.json",
+  "baseUrl": "https://fakerestapi.azurewebsites.net",
+  "startedAt": "2026-11-25T12:16:32.413Z",
+  "finishedAt": "2026-11-25T12:16:37.374Z",
+  "summary": {
+    "total": 78,
+    "passed": 61,
+    "failed": 17
+  },
+  "results": [
+    {
+      "name": "GET /api/v1/Activities - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "GET /api/v1/Activities",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Activity 1\",\n    \"dueDate\": \"2026-11-25T13:16:32.5473461+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Activity 2\",\n    \"dueDate\": \"2026-11-25T14:16:32.5473482+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Activity 3\",\n    \"dueDate\": \"2026-11-25T15:16:32.5473486+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Activity 4\",\n    \"dueDate\": \"2026-11-25T16:16:32.5473488+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Activity 5\",\n    \"dueDate\": \"2026-11-25T17:16:32.547349+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Activity 6\",\n    \"dueDate\": \"2026-11-25T18:16:32.5473494+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Activity 7\",\n    \"dueDate\": \"2026-11-25T19:16:32.5473497+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Activity 8\",\n    \"dueDate\": \"2026-11-25T20:16:32.5473498+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Activity 9\",\n    \"dueDate\": \"2026-11-25T21:16:32.54735+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 10,\n    \"title\": \"Activity 10\",\n    \"dueDate\": \"2026-11-25T22:16:32.5473504+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 11,\n    \"title\": \"Activity 11\",\n    \"dueDate\": \"2026-11-25T23:16:32.5473506+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 12,\n    \"title\": \"Activity 12\",\n    \"dueDate\": \"2026-11-26T00:16:32.5473508+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Activity 13\",\n    \"dueDate\": \"2026-11-26T01:16:32.547351+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 14,\n    \"title\": \"Activity 14\",\n    \"dueDate\": \"2026-11-26T02:16:32.5473512+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Activity 15\",\n    \"dueDate\": \"2026-11-26T03:16:32.5473514+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Activity 16\",\n    \"dueDate\": \"2026-11-26T04:16:32.5473515+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 17,\n    \"title\": \"Activity 17\",\n    \"dueDate\": \"2026-11-26T05:16:32.5473517+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Activity 18\",\n    \"dueDate\": \"2026-11-26T06:16:32.547352+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 19,\n    \"title\": \"Activity 19\",\n    \"dueDate\": \"2026-11-26T07:16:32.5473522+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Activity 20\",\n    \"dueDate\": \"2026-11-26T08:16:32.5473524+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Activity 21\",\n    \"dueDate\": \"2026-11-26T09:16:32.5473526+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Activity 22\",\n    \"dueDate\": \"2026-11-26T10:16:32.5473528+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 23,\n    \"title\": \"Activity 23\",\n    \"dueDate\": \"2026-11-26T11:16:32.547353+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 24,\n    \"title\": \"Activity 24\",\n    \"dueDate\": \"2026-11-26T12:16:32.5473531+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 25,\n    \"title\": \"Activity 25\",\n    \"dueDate\": \"2026-11-26T13:16:32.5473533+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 26,\n    \"title\": \"Activity 26\",\n    \"dueDate\": \"2026-11-26T14:16:32.5473535+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 27,\n    \"title\": \"Activity 27\",\n    \"dueDate\": \"2026-11-26T15:16:32.5473537+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 28,\n    \"title\": \"Activity 28\",\n    \"dueDate\": \"2026-11-26T16:16:32.5473539+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 29,\n    \"title\": \"Activity 29\",\n    \"dueDate\": \"2026-11-26T17:16:32.5473541+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 30,\n    \"title\": \"Activity 30\",\n    \"dueDate\": \"2026-11-26T18:16:32.5473543+00:00\",\n    \"completed\": true\n  }\n]",
+            "truncated": false,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/Activities - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "POST /api/v1/Activities",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}",
+            "truncated": false,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Activities/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "GET /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"Activity 1\",\n  \"dueDate\": \"2026-11-25T13:16:32.6690879+00:00\",\n  \"completed\": false\n}",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Activities/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "GET /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/problem+json; charset=utf-8; v=1.0",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"traceId\": \"00-80a78ed88ca65f4ca36f554dcaea246d-15b0263995c44b40-00\"\n}",
+            "truncated": false,
+            "ms": 56
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Activities/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 156,
+      "steps": [
+        {
+          "name": "GET /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-c15adf80b9cf9c43b0cd0e596629692f-266f639162443c47-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 154
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Activities/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "GET /api/v1/Activities/{id}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 400/404/405"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Activity 1\",\n    \"dueDate\": \"2026-11-25T13:16:32.9421571+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Activity 2\",\n    \"dueDate\": \"2026-11-25T14:16:32.9421599+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Activity 3\",\n    \"dueDate\": \"2026-11-25T15:16:32.9421604+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Activity 4\",\n    \"dueDate\": \"2026-11-25T16:16:32.9421607+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Activity 5\",\n    \"dueDate\": \"2026-11-25T17:16:32.942161+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Activity 6\",\n    \"dueDate\": \"2026-11-25T18:16:32.9421617+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Activity 7\",\n    \"dueDate\": \"2026-11-25T19:16:32.942162+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Activity 8\",\n    \"dueDate\": \"2026-11-25T20:16:32.9421623+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Activity 9\",\n    \"dueDate\": \"2026-11-25T21:16:32.9421626+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 10,\n    \"title\": \"Activity 10\",\n    \"dueDate\": \"2026-11-25T22:16:32.9421631+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 11,\n    \"title\": \"Activity 11\",\n    \"dueDate\": \"2026-11-25T23:16:32.9421634+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 12,\n    \"title\": \"Activity 12\",\n    \"dueDate\": \"2026-11-26T00:16:32.9421638+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Activity 13\",\n    \"dueDate\": \"2026-11-26T01:16:32.9421641+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 14,\n    \"title\": \"Activity 14\",\n    \"dueDate\": \"2026-11-26T02:16:32.9421645+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Activity 15\",\n    \"dueDate\": \"2026-11-26T03:16:32.9421648+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Activity 16\",\n    \"dueDate\": \"2026-11-26T04:16:32.9421652+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 17,\n    \"title\": \"Activity 17\",\n    \"dueDate\": \"2026-11-26T05:16:32.9421654+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Activity 18\",\n    \"dueDate\": \"2026-11-26T06:16:32.9421658+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 19,\n    \"title\": \"Activity 19\",\n    \"dueDate\": \"2026-11-26T07:16:32.9421662+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Activity 20\",\n    \"dueDate\": \"2026-11-26T08:16:32.9421665+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Activity 21\",\n    \"dueDate\": \"2026-11-26T09:16:32.9421668+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Activity 22\",\n    \"dueDate\": \"2026-11-26T10:16:32.9421672+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 23,\n    \"title\": \"Activity 23\",\n    \"dueDate\": \"2026-11-26T11:16:32.9421675+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 24,\n    \"title\": \"Activity 24\",\n    \"dueDate\": \"2026-11-26T12:16:32.9421678+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 25,\n    \"title\": \"Activity 25\",\n    \"dueDate\": \"2026-11-26T13:16:32.9421681+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 26,\n    \"title\": \"Activity 26\",\n    \"dueDate\": \"2026-11-26T14:16:32.9421684+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 27,\n    \"title\": \"Activity 27\",\n    \"dueDate\": \"2026-11-26T15:16:32.9421688+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 28,\n    \"title\": \"Activity 28\",\n    \"dueDate\": \"2026-11-26T16:16:32.9421691+00:00\",\n    \"completed\": true\n  },\n  {\n    \"id\": 29,\n    \"title\": \"Activity 29\",\n    \"dueDate\": \"2026-11-26T17:16:32.9421695+00:00\",\n    \"completed\": false\n  },\n  {\n    \"id\": 30,\n    \"title\": \"Activity 30\",\n    \"dueDate\": \"2026-11-26T18:16:32.9421698+00:00\",\n    \"completed\": true\n  }\n]",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Activities/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/1",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Activities/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 65,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Activities/{id}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}"
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}",
+            "truncated": false,
+            "ms": 63
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Activities/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/abc",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-2c521216a7469a41863f25f09cc7d421-fc95cba5dfb2cc45-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Activities/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"dueDate\": \"2026-11-25T12:16:32.409Z\",\n  \"completed\": true\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Activities/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Activities/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Activities/{id}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Activities/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-eed2bf2f4d294b4cb7f088507316a47e-1111e615c90e2849-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Activities/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Activities/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Activities/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 68,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 1\",\n    \"lastName\": \"Last Name 1\"\n  },\n  {\n    \"id\": 2,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 2\",\n    \"lastName\": \"Last Name 2\"\n  },\n  {\n    \"id\": 3,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 3\",\n    \"lastName\": \"Last Name 3\"\n  },\n  {\n    \"id\": 4,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 4\",\n    \"lastName\": \"Last Name 4\"\n  },\n  {\n    \"id\": 5,\n    \"idBook\": 2,\n    \"firstName\": \"First Name 5\",\n    \"lastName\": \"Last Name 5\"\n  },\n  {\n    \"id\": 6,\n    \"idBook\": 2,\n    \"firstName\": \"First Name 6\",\n    \"lastName\": \"Last Name 6\"\n  },\n  {\n    \"id\": 7,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 7\",\n    \"lastName\": \"Last Name 7\"\n  },\n  {\n    \"id\": 8,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 8\",\n    \"lastName\": \"Last Name 8\"\n  },\n  {\n    \"id\": 9,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 9\",\n    \"lastName\": \"Last Name 9\"\n  },\n  {\n    \"id\": 10,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 10\",\n    \"lastName\": \"Last Name 10\"\n  },\n  {\n    \"id\": 11,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 11\",\n    \"lastName\": \"Last Name 11\"\n  },\n  {\n    \"id\": 12,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 12\",\n    \"lastName\": \"Last Name 12\"\n  },\n  {\n    \"id\": 13,\n    \"idBook\": 5,\n    \"firstName\": \"First Name 13\",\n    \"lastName\": \"Last Name 13\"\n  },\n  {\n    \"id\": 14,\n    \"idBook\": 5,\n    \"firstName\": \"First Name 14\",\n    \"lastName\": \"Last Name 14\"\n  },\n  {\n    \"id\": 15,\n    \"idBook\": 5,\n    \"firstName\": \"First Name 15\",\n    \"lastName\": \"Last Name 15\"\n  },\n  {\n    \"id\": 16,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 16\",\n    \"lastName\": \"Last Name 16\"\n  },\n  {\n    \"id\": 17,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 17\",\n    \"lastName\": \"Last Name 17\"\n  },\n  {\n    \"id\": 18,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 18\",\n    \"lastName\": \"Last Name 18\"\n  },\n  {\n    \"id\": 19,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 19\",\n    \"lastName\": \"Last Name 19\"\n  },\n  {\n    \"id\": 20,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 20\",\n    \"lastName\": \"Last Name 20\"\n  },\n  {\n    \"id\": 21,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 21\",\n    \"lastName\": \"Last Name 21\"\n  },\n  {\n    \"id\": 22,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 22\",\n    \"lastName\": \"Last Name 22\"\n  },\n  {\n    \"id\": 23,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 23\",\n    \"lastName\": \"Last Name 23\"\n  },\n  {\n    \"id\": 24,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 24\",\n    \"lastName\": \"Last Name 24\"\n  },\n  {\n    \"id\": 25,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 25\",\n    \"lastName\": \"Last Name 25\"\n  },\n  {\n    \"id\": 26,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 26\",\n    \"lastName\": \"Last Name 26\"\n  },\n  {\n    \"id\": 27,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 27\",\n    \"lastName\": \"Last Name 27\"\n  },\n  {\n    \"id\": 28,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 28\",\n    \"lastName\": \"Last Name 28\"\n  },\n  {\n    \"id\": 29,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 29\",\n    \"lastName\": \"Last Name 29\"\n  },\n  {\n    \"id\": 30,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 30\",\n    \"lastName\": \"Last Name 30\"\n  },\n  {\n    \"id\": 31,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 31\",\n    \"lastName\": \"Last Name 31\"\n  },\n  {\n    \"id\": 32,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 32\",\n    \"lastName\": \"Last Name 32\"\n  },\n  {\n    \"id\": 33,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 33\",\n    \"lastName\": \"Last Name 33\"\n  },\n  {\n    \"id\": 34,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 34\",\n    \"lastName\": \"Last Name 34\"\n  },\n  {\n    \"id\": 35,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 35\",\n    \"lastName\": \"Last Name 35\"\n  },\n  {\n    \"id\": 36,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 36\",\n    \"lastName\": \"Last Name 36\"\n  },\n  {\n    \"id\": 37,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 37\",\n    \"lastName\": \"Last Name 37\"\n  },\n  {\n    \"id\": 38,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 38\",\n    \"lastName\": \"Last Name 38\"\n  },\n  {\n    \"id\": 39,\n    \"idBook\": 12,\n    \"firstName\": \"First Name 39\",\n    \"lastName\": \"Last Name 39\"\n  },\n  {\n    \"id\": 40,\n    \"idBook\": 12,\n    \"firstName\": \"First Name 40\",\n    \"lastName\": \"Last Name 40\"\n  },\n  {\n    \"id\": 41,\n    \"idBook\": 13,\n    \"firstName\": \"First Name 41\",\n    \"lastName\": \"Last Name 41\"\n  },\n  {\n    \"id\": 42,\n    \"idBook\": 13,\n    \"firstName\": \"First Name 42\",\n    \"lastName\": \"Last Name 42\"\n  },\n  {\n    \"id\": 43,\n    \"idBook\": 13,\n    \"firstName\": \"First Name 43\",\n    \"lastName\": \"Last Name 43\"\n  },\n  {\n    \"id\": 44,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 44\",\n    \"lastName\": \"Last Name 44\"\n  },\n  {\n    \"id\": 45,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 45\",\n    \"lastName\": \"Last Name 45\"\n  },\n  {\n    \"id\": 46,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 46\",\n    \"lastName\": \"Last Name 46\"\n  },\n  {\n    \"id\": 47,\n    \"idBook\": 15,\n    \"firstName\": \"First Name 47\",\n    \"lastName\": \"Last Name 47\"\n  },\n  {\n    \"id\": 48,\n    \"idBook\": 15,\n    \"firstName\": \"First Name 48\",\n   ",
+            "truncated": true,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/Authors - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "POST /api/v1/Authors",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/authors/books/{idBook} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/authors/books/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 1\",\n    \"lastName\": \"Last Name 1\"\n  },\n  {\n    \"id\": 2,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 2\",\n    \"lastName\": \"Last Name 2\"\n  },\n  {\n    \"id\": 3,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 3\",\n    \"lastName\": \"Last Name 3\"\n  }\n]",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/authors/books/{idBook} - olmayan kaynak (idBook)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/authors/books/{idBook}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[]",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/authors/books/{idBook} - geçersiz karakter (idBook)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/authors/books/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-a175b483cf6ba845a21e55b05435b185-dd79acb793830248-00\",\n  \"errors\": {\n    \"idBook\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/authors/books/{idBook} - id gönderilmedi (idBook)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/authors/books/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"First Name 1\",\n  \"lastName\": \"Last Name 1\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 62,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/problem+json; charset=utf-8; v=1.0",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"traceId\": \"00-f28f15c29bfb124f972895f6a95fb8bc-efc4b1dabda4dc48-00\"\n}",
+            "truncated": false,
+            "ms": 62
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-4ef9531f8af90143a10d960d5fb23812-190c1b618a337f43-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Authors/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "GET /api/v1/Authors/{id}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 400/404/405"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 1\",\n    \"lastName\": \"Last Name 1\"\n  },\n  {\n    \"id\": 2,\n    \"idBook\": 1,\n    \"firstName\": \"First Name 2\",\n    \"lastName\": \"Last Name 2\"\n  },\n  {\n    \"id\": 3,\n    \"idBook\": 2,\n    \"firstName\": \"First Name 3\",\n    \"lastName\": \"Last Name 3\"\n  },\n  {\n    \"id\": 4,\n    \"idBook\": 2,\n    \"firstName\": \"First Name 4\",\n    \"lastName\": \"Last Name 4\"\n  },\n  {\n    \"id\": 5,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 5\",\n    \"lastName\": \"Last Name 5\"\n  },\n  {\n    \"id\": 6,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 6\",\n    \"lastName\": \"Last Name 6\"\n  },\n  {\n    \"id\": 7,\n    \"idBook\": 3,\n    \"firstName\": \"First Name 7\",\n    \"lastName\": \"Last Name 7\"\n  },\n  {\n    \"id\": 8,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 8\",\n    \"lastName\": \"Last Name 8\"\n  },\n  {\n    \"id\": 9,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 9\",\n    \"lastName\": \"Last Name 9\"\n  },\n  {\n    \"id\": 10,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 10\",\n    \"lastName\": \"Last Name 10\"\n  },\n  {\n    \"id\": 11,\n    \"idBook\": 4,\n    \"firstName\": \"First Name 11\",\n    \"lastName\": \"Last Name 11\"\n  },\n  {\n    \"id\": 12,\n    \"idBook\": 5,\n    \"firstName\": \"First Name 12\",\n    \"lastName\": \"Last Name 12\"\n  },\n  {\n    \"id\": 13,\n    \"idBook\": 5,\n    \"firstName\": \"First Name 13\",\n    \"lastName\": \"Last Name 13\"\n  },\n  {\n    \"id\": 14,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 14\",\n    \"lastName\": \"Last Name 14\"\n  },\n  {\n    \"id\": 15,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 15\",\n    \"lastName\": \"Last Name 15\"\n  },\n  {\n    \"id\": 16,\n    \"idBook\": 6,\n    \"firstName\": \"First Name 16\",\n    \"lastName\": \"Last Name 16\"\n  },\n  {\n    \"id\": 17,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 17\",\n    \"lastName\": \"Last Name 17\"\n  },\n  {\n    \"id\": 18,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 18\",\n    \"lastName\": \"Last Name 18\"\n  },\n  {\n    \"id\": 19,\n    \"idBook\": 7,\n    \"firstName\": \"First Name 19\",\n    \"lastName\": \"Last Name 19\"\n  },\n  {\n    \"id\": 20,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 20\",\n    \"lastName\": \"Last Name 20\"\n  },\n  {\n    \"id\": 21,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 21\",\n    \"lastName\": \"Last Name 21\"\n  },\n  {\n    \"id\": 22,\n    \"idBook\": 8,\n    \"firstName\": \"First Name 22\",\n    \"lastName\": \"Last Name 22\"\n  },\n  {\n    \"id\": 23,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 23\",\n    \"lastName\": \"Last Name 23\"\n  },\n  {\n    \"id\": 24,\n    \"idBook\": 9,\n    \"firstName\": \"First Name 24\",\n    \"lastName\": \"Last Name 24\"\n  },\n  {\n    \"id\": 25,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 25\",\n    \"lastName\": \"Last Name 25\"\n  },\n  {\n    \"id\": 26,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 26\",\n    \"lastName\": \"Last Name 26\"\n  },\n  {\n    \"id\": 27,\n    \"idBook\": 10,\n    \"firstName\": \"First Name 27\",\n    \"lastName\": \"Last Name 27\"\n  },\n  {\n    \"id\": 28,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 28\",\n    \"lastName\": \"Last Name 28\"\n  },\n  {\n    \"id\": 29,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 29\",\n    \"lastName\": \"Last Name 29\"\n  },\n  {\n    \"id\": 30,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 30\",\n    \"lastName\": \"Last Name 30\"\n  },\n  {\n    \"id\": 31,\n    \"idBook\": 11,\n    \"firstName\": \"First Name 31\",\n    \"lastName\": \"Last Name 31\"\n  },\n  {\n    \"id\": 32,\n    \"idBook\": 12,\n    \"firstName\": \"First Name 32\",\n    \"lastName\": \"Last Name 32\"\n  },\n  {\n    \"id\": 33,\n    \"idBook\": 12,\n    \"firstName\": \"First Name 33\",\n    \"lastName\": \"Last Name 33\"\n  },\n  {\n    \"id\": 34,\n    \"idBook\": 12,\n    \"firstName\": \"First Name 34\",\n    \"lastName\": \"Last Name 34\"\n  },\n  {\n    \"id\": 35,\n    \"idBook\": 13,\n    \"firstName\": \"First Name 35\",\n    \"lastName\": \"Last Name 35\"\n  },\n  {\n    \"id\": 36,\n    \"idBook\": 13,\n    \"firstName\": \"First Name 36\",\n    \"lastName\": \"Last Name 36\"\n  },\n  {\n    \"id\": 37,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 37\",\n    \"lastName\": \"Last Name 37\"\n  },\n  {\n    \"id\": 38,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 38\",\n    \"lastName\": \"Last Name 38\"\n  },\n  {\n    \"id\": 39,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 39\",\n    \"lastName\": \"Last Name 39\"\n  },\n  {\n    \"id\": 40,\n    \"idBook\": 14,\n    \"firstName\": \"First Name 40\",\n    \"lastName\": \"Last Name 40\"\n  },\n  {\n    \"id\": 41,\n    \"idBook\": 15,\n    \"firstName\": \"First Name 41\",\n    \"lastName\": \"Last Name 41\"\n  },\n  {\n    \"id\": 42,\n    \"idBook\": 15,\n    \"firstName\": \"First Name 42\",\n    \"lastName\": \"Last Name 42\"\n  },\n  {\n    \"id\": 43,\n    \"idBook\": 15,\n    \"firstName\": \"First Name 43\",\n    \"lastName\": \"Last Name 43\"\n  },\n  {\n    \"id\": 44,\n    \"idBook\": 16,\n    \"firstName\": \"First Name 44\",\n    \"lastName\": \"Last Name 44\"\n  },\n  {\n    \"id\": 45,\n    \"idBook\": 16,\n    \"firstName\": \"First Name 45\",\n    \"lastName\": \"Last Name 45\"\n  },\n  {\n    \"id\": 46,\n    \"idBook\": 16,\n    \"firstName\": \"First Name 46\",\n    \"lastName\": \"Last Name 46\"\n  },\n  {\n    \"id\": 47,\n    \"idBook\": 17,\n    \"firstName\": \"First Name 47\",\n    \"lastName\": \"Last Name 47\"\n  },\n  {\n    \"id\": 48,\n    \"idBook\": 17,\n    \"firstName\": \"First Name 48",
+            "truncated": true,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Authors/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/1",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Authors/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Authors/{id}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Authors/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 62,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/abc",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-08c40953a3dc1b42b89077492006f5eb-041b874380ae9247-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 61
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Authors/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 62,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"firstName\": \"test\",\n  \"lastName\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 62
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Authors/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 56
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Authors/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Authors/{id}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Authors/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-6db39232d8bc9a4c8f85dd883c669e50-f7516bb55baaa743-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Authors/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 77,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Authors/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Authors/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 77
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Books - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 69,
+      "steps": [
+        {
+          "name": "GET /api/v1/Books",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Book 1\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 100,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-24T12:16:34.610937+00:00\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Book 2\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 200,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-23T12:16:34.6109462+00:00\"\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Book 3\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 300,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-22T12:16:34.6109533+00:00\"\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Book 4\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 400,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-21T12:16:34.6109598+00:00\"\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Book 5\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 500,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-20T12:16:34.6109672+00:00\"\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Book 6\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 600,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-19T12:16:34.6109739+00:00\"\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Book 7\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 700,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-18T12:16:34.610981+00:00\"\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Book 8\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 800,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-17T12:16:34.6109876+00:00\"\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Book 9\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 900,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-16T12:16:34.6109947+00:00\"\n  },\n  {\n    \"id\": 10,\n    \"title\": \"Book 10\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 1000,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.",
+            "truncated": true,
+            "ms": 66
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/Books - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 79,
+      "steps": [
+        {
+          "name": "POST /api/v1/Books",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.410Z\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.41Z\"\n}",
+            "truncated": false,
+            "ms": 74
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Books/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "GET /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"Book 1\",\n  \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n  \"pageCount\": 100,\n  \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n  \"publishDate\": \"2026-11-24T12:16:34.7647049+00:00\"\n}",
+            "truncated": false,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Books/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/problem+json; charset=utf-8; v=1.0",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"traceId\": \"00-bca115589d0a2542b132e3f3dbba9df3-d5d3191341921646-00\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Books/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "GET /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-00c0cbe04a37714c928289f2703181ac-98266023f89a8e4f-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 56
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Books/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 86,
+      "steps": [
+        {
+          "name": "GET /api/v1/Books/{id}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 400/404/405"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Book 1\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 100,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-24T12:16:34.9411644+00:00\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Book 2\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 200,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-23T12:16:34.9411728+00:00\"\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Book 3\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 300,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-22T12:16:34.9411796+00:00\"\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Book 4\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 400,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-21T12:16:34.9411861+00:00\"\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Book 5\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 500,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-20T12:16:34.9411937+00:00\"\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Book 6\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 600,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-19T12:16:34.9412004+00:00\"\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Book 7\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 700,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-18T12:16:34.9412078+00:00\"\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Book 8\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 800,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-17T12:16:34.9412142+00:00\"\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Book 9\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 900,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"publishDate\": \"2026-11-16T12:16:34.9412217+00:00\"\n  },\n  {\n    \"id\": 10,\n    \"title\": \"Book 10\",\n    \"description\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\n\",\n    \"pageCount\": 1000,\n    \"excerpt\": \"Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lore",
+            "truncated": true,
+            "ms": 63
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Books/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 67,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/1",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.410Z\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.41Z\"\n}",
+            "truncated": false,
+            "ms": 66
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Books/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Books/{id}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/999999999",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.410Z\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.41Z\"\n}",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Books/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/abc",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.410Z\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-63676c4620efca428e918da15196dcc4-1dfc310f0a8da14b-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Books/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"title\": \"test\",\n  \"description\": \"test\",\n  \"pageCount\": 1,\n  \"excerpt\": \"test\",\n  \"publishDate\": \"2026-11-25T12:16:32.410Z\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Books/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Books/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Books/{id}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Books/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 89,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-8bf46ba7808e8c42b2bce52c1607fa66-9142b04ee0c9754c-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 88
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Books/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Books/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Books/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 56
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 1&w=250&h=350\"\n  },\n  {\n    \"id\": 2,\n    \"idBook\": 2,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 2&w=250&h=350\"\n  },\n  {\n    \"id\": 3,\n    \"idBook\": 3,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 3&w=250&h=350\"\n  },\n  {\n    \"id\": 4,\n    \"idBook\": 4,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 4&w=250&h=350\"\n  },\n  {\n    \"id\": 5,\n    \"idBook\": 5,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 5&w=250&h=350\"\n  },\n  {\n    \"id\": 6,\n    \"idBook\": 6,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 6&w=250&h=350\"\n  },\n  {\n    \"id\": 7,\n    \"idBook\": 7,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 7&w=250&h=350\"\n  },\n  {\n    \"id\": 8,\n    \"idBook\": 8,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 8&w=250&h=350\"\n  },\n  {\n    \"id\": 9,\n    \"idBook\": 9,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 9&w=250&h=350\"\n  },\n  {\n    \"id\": 10,\n    \"idBook\": 10,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 10&w=250&h=350\"\n  },\n  {\n    \"id\": 11,\n    \"idBook\": 11,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 11&w=250&h=350\"\n  },\n  {\n    \"id\": 12,\n    \"idBook\": 12,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 12&w=250&h=350\"\n  },\n  {\n    \"id\": 13,\n    \"idBook\": 13,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 13&w=250&h=350\"\n  },\n  {\n    \"id\": 14,\n    \"idBook\": 14,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 14&w=250&h=350\"\n  },\n  {\n    \"id\": 15,\n    \"idBook\": 15,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 15&w=250&h=350\"\n  },\n  {\n    \"id\": 16,\n    \"idBook\": 16,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 16&w=250&h=350\"\n  },\n  {\n    \"id\": 17,\n    \"idBook\": 17,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 17&w=250&h=350\"\n  },\n  {\n    \"id\": 18,\n    \"idBook\": 18,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 18&w=250&h=350\"\n  },\n  {\n    \"id\": 19,\n    \"idBook\": 19,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 19&w=250&h=350\"\n  },\n  {\n    \"id\": 20,\n    \"idBook\": 20,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 20&w=250&h=350\"\n  },\n  {\n    \"id\": 21,\n    \"idBook\": 21,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 21&w=250&h=350\"\n  },\n  {\n    \"id\": 22,\n    \"idBook\": 22,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 22&w=250&h=350\"\n  },\n  {\n    \"id\": 23,\n    \"idBook\": 23,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 23&w=250&h=350\"\n  },\n  {\n    \"id\": 24,\n    \"idBook\": 24,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 24&w=250&h=350\"\n  },\n  {\n    \"id\": 25,\n    \"idBook\": 25,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 25&w=250&h=350\"\n  },\n  {\n    \"id\": 26,\n    \"idBook\": 26,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 26&w=250&h=350\"\n  },\n  {\n    \"id\": 27,\n    \"idBook\": 27,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 27&w=250&h=350\"\n  },\n  {\n    \"id\": 28,\n    \"idBook\": 28,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 28&w=250&h=350\"\n  },\n  {\n    \"id\": 29,\n    \"idBook\": 29,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 29&w=250&h=350\"\n  },\n  {\n    \"id\": 30,\n    \"idBook\": 30,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 30&w=250&h=350\"\n  },\n  {\n    \"id\": 31,\n    \"idBook\": 31,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 31&w=250&h=350\"\n  },\n  {\n    \"id\": 32,\n    \"idBook\": 32,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 32&w=250&h=350\"\n  },\n  {\n    \"id\": 33,\n    \"idBook\": 33,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 33&w=250&h=350\"\n  },\n  {\n    \"id\": 34,\n    \"idBook\": 34,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 34&w=250&h=350\"\n  },\n  {\n    \"id\": 35,\n    \"idBook\": 35,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 35&w=250&h=350\"\n  },\n  {\n    \"id\": 36,\n    \"idBook\": 36,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 36&w=250&h=350\"\n  },\n  {\n    \"id\": 37,\n    \"idBook\": 37,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 37&w=250&h=350\"\n  },\n  {\n    \"id\": 38,\n    \"idBook\": 38,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 38&w=250&h=350\"\n  },\n  {\n    \"id\": 39,\n    \"idBook\": 39,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 39&w=250&h=350\"\n  },\n  {\n    \"id\": 40,\n    \"idBook\": 40,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 40&w=250&h=350\"\n  },\n  {\n    \"id\": 41,\n    \"id",
+            "truncated": true,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/CoverPhotos - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "POST /api/v1/CoverPhotos",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/books/covers/{idBook} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/books/covers/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 1&w=250&h=350\"\n  }\n]",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/books/covers/{idBook} - olmayan kaynak (idBook)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/books/covers/{idBook}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[]",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/books/covers/{idBook} - geçersiz karakter (idBook)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 72,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/books/covers/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-b1b4e6c40a695746aa27ed68df845499-53cb339ef585ac4a-00\",\n  \"errors\": {\n    \"idBook\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 71
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/books/covers/{idBook} - id gönderilmedi (idBook)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/books/covers/{idBook}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 1&w=250&h=350\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/problem+json; charset=utf-8; v=1.0",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"traceId\": \"00-0924e0fdada5ea48935401ef26be4ee9-422fd4a10817d449-00\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-74680870f1cb654a830c69fbf7b231b4-7982bd3ee3c88c4f-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 61
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/CoverPhotos/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "GET /api/v1/CoverPhotos/{id}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 400/404/405"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"idBook\": 1,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 1&w=250&h=350\"\n  },\n  {\n    \"id\": 2,\n    \"idBook\": 2,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 2&w=250&h=350\"\n  },\n  {\n    \"id\": 3,\n    \"idBook\": 3,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 3&w=250&h=350\"\n  },\n  {\n    \"id\": 4,\n    \"idBook\": 4,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 4&w=250&h=350\"\n  },\n  {\n    \"id\": 5,\n    \"idBook\": 5,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 5&w=250&h=350\"\n  },\n  {\n    \"id\": 6,\n    \"idBook\": 6,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 6&w=250&h=350\"\n  },\n  {\n    \"id\": 7,\n    \"idBook\": 7,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 7&w=250&h=350\"\n  },\n  {\n    \"id\": 8,\n    \"idBook\": 8,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 8&w=250&h=350\"\n  },\n  {\n    \"id\": 9,\n    \"idBook\": 9,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 9&w=250&h=350\"\n  },\n  {\n    \"id\": 10,\n    \"idBook\": 10,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 10&w=250&h=350\"\n  },\n  {\n    \"id\": 11,\n    \"idBook\": 11,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 11&w=250&h=350\"\n  },\n  {\n    \"id\": 12,\n    \"idBook\": 12,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 12&w=250&h=350\"\n  },\n  {\n    \"id\": 13,\n    \"idBook\": 13,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 13&w=250&h=350\"\n  },\n  {\n    \"id\": 14,\n    \"idBook\": 14,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 14&w=250&h=350\"\n  },\n  {\n    \"id\": 15,\n    \"idBook\": 15,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 15&w=250&h=350\"\n  },\n  {\n    \"id\": 16,\n    \"idBook\": 16,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 16&w=250&h=350\"\n  },\n  {\n    \"id\": 17,\n    \"idBook\": 17,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 17&w=250&h=350\"\n  },\n  {\n    \"id\": 18,\n    \"idBook\": 18,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 18&w=250&h=350\"\n  },\n  {\n    \"id\": 19,\n    \"idBook\": 19,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 19&w=250&h=350\"\n  },\n  {\n    \"id\": 20,\n    \"idBook\": 20,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 20&w=250&h=350\"\n  },\n  {\n    \"id\": 21,\n    \"idBook\": 21,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 21&w=250&h=350\"\n  },\n  {\n    \"id\": 22,\n    \"idBook\": 22,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 22&w=250&h=350\"\n  },\n  {\n    \"id\": 23,\n    \"idBook\": 23,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 23&w=250&h=350\"\n  },\n  {\n    \"id\": 24,\n    \"idBook\": 24,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 24&w=250&h=350\"\n  },\n  {\n    \"id\": 25,\n    \"idBook\": 25,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 25&w=250&h=350\"\n  },\n  {\n    \"id\": 26,\n    \"idBook\": 26,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 26&w=250&h=350\"\n  },\n  {\n    \"id\": 27,\n    \"idBook\": 27,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 27&w=250&h=350\"\n  },\n  {\n    \"id\": 28,\n    \"idBook\": 28,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 28&w=250&h=350\"\n  },\n  {\n    \"id\": 29,\n    \"idBook\": 29,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 29&w=250&h=350\"\n  },\n  {\n    \"id\": 30,\n    \"idBook\": 30,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 30&w=250&h=350\"\n  },\n  {\n    \"id\": 31,\n    \"idBook\": 31,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 31&w=250&h=350\"\n  },\n  {\n    \"id\": 32,\n    \"idBook\": 32,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 32&w=250&h=350\"\n  },\n  {\n    \"id\": 33,\n    \"idBook\": 33,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 33&w=250&h=350\"\n  },\n  {\n    \"id\": 34,\n    \"idBook\": 34,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 34&w=250&h=350\"\n  },\n  {\n    \"id\": 35,\n    \"idBook\": 35,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 35&w=250&h=350\"\n  },\n  {\n    \"id\": 36,\n    \"idBook\": 36,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 36&w=250&h=350\"\n  },\n  {\n    \"id\": 37,\n    \"idBook\": 37,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 37&w=250&h=350\"\n  },\n  {\n    \"id\": 38,\n    \"idBook\": 38,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 38&w=250&h=350\"\n  },\n  {\n    \"id\": 39,\n    \"idBook\": 39,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 39&w=250&h=350\"\n  },\n  {\n    \"id\": 40,\n    \"idBook\": 40,\n    \"url\": \"https://placeholdit.imgix.net/~text?txtsize=33&txt=Book 40&w=250&h=350\"\n  },\n  {\n    \"id\": 41,\n    \"id",
+            "truncated": true,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/CoverPhotos/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "PUT /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}",
+            "truncated": false,
+            "ms": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/CoverPhotos/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "PUT /api/v1/CoverPhotos/{id}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/CoverPhotos/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 61,
+      "steps": [
+        {
+          "name": "PUT /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-d17c293d126c5747baec55d91b9d5865-33bde4a077954c4a-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/CoverPhotos/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "PUT /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"idBook\": 1,\n  \"url\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/CoverPhotos/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/CoverPhotos/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/CoverPhotos/{id}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/CoverPhotos/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-1fda27d6db0d654ba21b1da3aaf9b9c4-e858263bf705b942-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/CoverPhotos/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 70,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/CoverPhotos/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 70
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Users - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 72,
+      "steps": [
+        {
+          "name": "GET /api/v1/Users",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"userName\": \"User 1\",\n    \"password\": \"Password1\"\n  },\n  {\n    \"id\": 2,\n    \"userName\": \"User 2\",\n    \"password\": \"Password2\"\n  },\n  {\n    \"id\": 3,\n    \"userName\": \"User 3\",\n    \"password\": \"Password3\"\n  },\n  {\n    \"id\": 4,\n    \"userName\": \"User 4\",\n    \"password\": \"Password4\"\n  },\n  {\n    \"id\": 5,\n    \"userName\": \"User 5\",\n    \"password\": \"Password5\"\n  },\n  {\n    \"id\": 6,\n    \"userName\": \"User 6\",\n    \"password\": \"Password6\"\n  },\n  {\n    \"id\": 7,\n    \"userName\": \"User 7\",\n    \"password\": \"Password7\"\n  },\n  {\n    \"id\": 8,\n    \"userName\": \"User 8\",\n    \"password\": \"Password8\"\n  },\n  {\n    \"id\": 9,\n    \"userName\": \"User 9\",\n    \"password\": \"Password9\"\n  },\n  {\n    \"id\": 10,\n    \"userName\": \"User 10\",\n    \"password\": \"Password10\"\n  }\n]",
+            "truncated": false,
+            "ms": 71
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/Users - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "POST /api/v1/Users",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Users/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "GET /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"User 1\",\n  \"password\": \"Password1\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Users/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "GET /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/problem+json; charset=utf-8; v=1.0",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"traceId\": \"00-561c4d13be14e04881b58d1d645dc0f5-e0d8445a71d8494f-00\"\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Users/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "GET /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-6eb31d12e79ac44899cf383ecce015ff-dabad885111efa4e-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/Users/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 64,
+      "steps": [
+        {
+          "name": "GET /api/v1/Users/{id}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 400/404/405"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "[\n  {\n    \"id\": 1,\n    \"userName\": \"User 1\",\n    \"password\": \"Password1\"\n  },\n  {\n    \"id\": 2,\n    \"userName\": \"User 2\",\n    \"password\": \"Password2\"\n  },\n  {\n    \"id\": 3,\n    \"userName\": \"User 3\",\n    \"password\": \"Password3\"\n  },\n  {\n    \"id\": 4,\n    \"userName\": \"User 4\",\n    \"password\": \"Password4\"\n  },\n  {\n    \"id\": 5,\n    \"userName\": \"User 5\",\n    \"password\": \"Password5\"\n  },\n  {\n    \"id\": 6,\n    \"userName\": \"User 6\",\n    \"password\": \"Password6\"\n  },\n  {\n    \"id\": 7,\n    \"userName\": \"User 7\",\n    \"password\": \"Password7\"\n  },\n  {\n    \"id\": 8,\n    \"userName\": \"User 8\",\n    \"password\": \"Password8\"\n  },\n  {\n    \"id\": 9,\n    \"userName\": \"User 9\",\n    \"password\": \"Password9\"\n  },\n  {\n    \"id\": 10,\n    \"userName\": \"User 10\",\n    \"password\": \"Password10\"\n  }\n]",
+            "truncated": false,
+            "ms": 63
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Users/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 60,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/1",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Users/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Users/{id}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/999999999",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json; charset=utf-8; v=1.0",
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Users/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/abc",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-410c266db4301d49a231f3d991c48add-785bf53e0a0cff4a-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/Users/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "PUT /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 1,\n  \"userName\": \"test\",\n  \"password\": \"test\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Users/{id} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Users/{id} - olmayan kaynak (id)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 57,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Users/{id}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 56
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Users/{id} - geçersiz karakter (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 59,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/problem+json; charset=utf-8",
+            "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc7231#section-6.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"traceId\": \"00-97ed93a24bfb894da3d630e8f34d4c3d-fce064879548864f-00\",\n  \"errors\": {\n    \"id\": [\n      \"The value 'abc' is not valid.\"\n    ]\n  }\n}",
+            "truncated": false,
+            "ms": 59
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/v1/Users/{id} - id gönderilmedi (id)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 58,
+      "steps": [
+        {
+          "name": "DELETE /api/v1/Users/{id}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://fakerestapi.azurewebsites.net/api/v1/Users/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 58
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "DELETE /pet/{petId} - id gönderilmedi (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "DELETE /pet/{petId}",
+      "method": "DELETE",
+      "path": "/pet/",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

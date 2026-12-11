@@ -1,0 +1,29 @@
+{
+  "name": "POST /store/order - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "POST /store/order",
+      "method": "POST",
+      "path": "/store/order",
+      "query": {},
+      "body": {
+        "id": 10,
+        "petId": 198772,
+        "quantity": 7,
+        "shipDate": "2026-11-27T11:20:58.234Z",
+        "status": "approved",
+        "complete": true
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

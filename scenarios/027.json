@@ -1,0 +1,19 @@
+{
+  "name": "POST /pet/{petId}/uploadImage - geçersiz karakter (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "POST /pet/{petId}/uploadImage",
+      "method": "POST",
+      "path": "/pet/abc/uploadImage",
+      "query": {},
+      "body": "test",
+      "expect": {
+        "status": [
+          400,
+          404
+        ]
+      }
+    }
+  ]
+}

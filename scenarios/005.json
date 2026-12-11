@@ -1,0 +1,39 @@
+{
+  "name": "POST /pet - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "POST /pet",
+      "method": "POST",
+      "path": "/pet",
+      "query": {},
+      "body": {
+        "id": 10,
+        "name": "doggie",
+        "category": {
+          "id": 1,
+          "name": "Dogs"
+        },
+        "photoUrls": [
+          "test"
+        ],
+        "tags": [
+          {
+            "id": 1,
+            "name": "test"
+          }
+        ],
+        "status": "available"
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

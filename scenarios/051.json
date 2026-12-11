@@ -1,0 +1,19 @@
+{
+  "name": "DELETE /user/{username} - id gönderilmedi (username)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "DELETE /user/{username}",
+      "method": "DELETE",
+      "path": "/user/",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

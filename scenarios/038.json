@@ -1,0 +1,19 @@
+{
+  "name": "DELETE /store/order/{orderId} - id gönderilmedi (orderId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "DELETE /store/order/{orderId}",
+      "method": "DELETE",
+      "path": "/store/order/",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

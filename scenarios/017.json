@@ -1,0 +1,21 @@
+{
+  "name": "POST /pet/{petId} - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "POST /pet/{petId}",
+      "method": "POST",
+      "path": "/pet/1",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

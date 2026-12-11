@@ -1,0 +1,18 @@
+{
+  "name": "DELETE /pet/{petId} - olmayan kaynak (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "DELETE /pet/{petId}",
+      "method": "DELETE",
+      "path": "/pet/999999999",
+      "query": {},
+      "expect": {
+        "status": [
+          404,
+          400
+        ]
+      }
+    }
+  ]
+}

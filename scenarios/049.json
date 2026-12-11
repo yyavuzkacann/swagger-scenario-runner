@@ -1,0 +1,21 @@
+{
+  "name": "DELETE /user/{username} - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "DELETE /user/{username}",
+      "method": "DELETE",
+      "path": "/user/test",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

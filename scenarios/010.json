@@ -1,0 +1,18 @@
+{
+  "name": "GET /pet/findByStatus - zorunlu query eksik (status)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "GET /pet/findByStatus",
+      "method": "GET",
+      "path": "/pet/findByStatus",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          422
+        ]
+      }
+    }
+  ]
+}

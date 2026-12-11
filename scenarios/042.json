@@ -1,0 +1,21 @@
+{
+  "name": "GET /user/logout - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "GET /user/logout",
+      "method": "GET",
+      "path": "/user/logout",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

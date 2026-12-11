@@ -1,0 +1,31 @@
+{
+  "name": "POST /user - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "POST /user",
+      "method": "POST",
+      "path": "/user",
+      "query": {},
+      "body": {
+        "id": 10,
+        "username": "theUser",
+        "firstName": "John",
+        "lastName": "James",
+        "email": "john@email.com",
+        "password": "12345",
+        "phone": "12345",
+        "userStatus": 1
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

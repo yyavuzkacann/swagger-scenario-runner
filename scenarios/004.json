@@ -1,0 +1,19 @@
+{
+  "name": "PUT /pet - body eksik",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "PUT /pet",
+      "method": "PUT",
+      "path": "/pet",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          415,
+          422
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "GET /pet/{petId} - id gönderilmedi (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "GET /pet/{petId}",
+      "method": "GET",
+      "path": "/pet/",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

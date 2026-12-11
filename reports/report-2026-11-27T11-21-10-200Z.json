@@ -1,0 +1,1487 @@
+{
+  "specUrl": "https://petstore3.swagger.io/api/v3/openapi.json",
+  "baseUrl": "https://petstore3.swagger.io/api/v3",
+  "startedAt": "2026-11-27T11:20:58.236Z",
+  "finishedAt": "2026-11-27T11:21:10.200Z",
+  "summary": {
+    "total": 51,
+    "passed": 36,
+    "failed": 15
+  },
+  "results": [
+    {
+      "name": "PUT /pet - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 187,
+      "steps": [
+        {
+          "name": "PUT /pet",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"name\": \"doggie\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 185
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /pet - zorunlu alan eksik (name)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 270,
+      "steps": [
+        {
+          "name": "PUT /pet",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 400/422"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 268
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /pet - zorunlu alan eksik (photoUrls)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 199,
+      "steps": [
+        {
+          "name": "PUT /pet",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"name\": \"doggie\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 400/422"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 198
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /pet - body eksik",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 622,
+      "steps": [
+        {
+          "name": "PUT /pet",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: The input body `class RequestBody {\\n    description: Update an existent pet in the store\\n    content: class Content {\\n        {application/json=class MediaType {\\n            schema: class ObjectSchema {\\n                class Schema {\\n                    type: object\\n                    format: null\\n                    $ref: null\\n                    description: null\\n                    title: null\\n                    multipleOf: null\\n                    maximum: null\\n                    exclusiveMaximum: null\\n                    minimum: null\\n                    exclusiveMinimum: null\\n                    maxLength: null\\n                    minLength: null\\n                    pattern: null\\n                    maxItems: null\\n                    minItems: null\\n                    uniqueItems: null\\n                    maxProperties: null\\n                    minProperties: null\\n                    required: [name, photoUrls]\\n                    not: null\\n                    properties: {id=class IntegerSchema {\\n                        class Schema {\\n                            type: integer\\n                            format: int64\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: 10\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, name=class StringSchema {\\n                        class Schema {\\n                            type: string\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: doggie\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, category=class ObjectSchema {\\n                        class Schema {\\n                            type: object\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                ",
+            "truncated": true,
+            "ms": 309
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 301,
+      "steps": [
+        {
+          "name": "POST /pet",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"name\": \"doggie\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 300
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet - zorunlu alan eksik (name)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 304,
+      "steps": [
+        {
+          "name": "POST /pet",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 400/422"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"photoUrls\": [\n    \"test\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 304
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet - zorunlu alan eksik (photoUrls)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 309,
+      "steps": [
+        {
+          "name": "POST /pet",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"name\": \"doggie\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+          },
+          "problems": [
+            "status 200, beklenen 400/422"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"test\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+            "truncated": false,
+            "ms": 307
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet - body eksik",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 230,
+      "steps": [
+        {
+          "name": "POST /pet",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: The input body `class RequestBody {\\n    description: Create a new pet in the store\\n    content: class Content {\\n        {application/json=class MediaType {\\n            schema: class ObjectSchema {\\n                class Schema {\\n                    type: object\\n                    format: null\\n                    $ref: null\\n                    description: null\\n                    title: null\\n                    multipleOf: null\\n                    maximum: null\\n                    exclusiveMaximum: null\\n                    minimum: null\\n                    exclusiveMinimum: null\\n                    maxLength: null\\n                    minLength: null\\n                    pattern: null\\n                    maxItems: null\\n                    minItems: null\\n                    uniqueItems: null\\n                    maxProperties: null\\n                    minProperties: null\\n                    required: [name, photoUrls]\\n                    not: null\\n                    properties: {id=class IntegerSchema {\\n                        class Schema {\\n                            type: integer\\n                            format: int64\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: 10\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, name=class StringSchema {\\n                        class Schema {\\n                            type: string\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: doggie\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, category=class ObjectSchema {\\n                        class Schema {\\n                            type: object\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                      ",
+            "truncated": true,
+            "ms": 227
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/findByStatus - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 239,
+      "steps": [
+        {
+          "name": "GET /pet/findByStatus",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/findByStatus?status=available",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "[\n  {\n    \"id\": 4,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"Dog 1\",\n    \"photoUrls\": [\n      \"url1\",\n      \"url2\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"tag1\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"tag2\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 7,\n    \"category\": {\n      \"id\": 4,\n      \"name\": \"Lions\"\n    },\n    \"name\": \"Lion 1\",\n    \"photoUrls\": [\n      \"url1\",\n      \"url2\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"tag1\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"tag2\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 424243,\n    \"name\": \"Leg0Rex\",\n    \"photoUrls\": [],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 906491,\n    \"name\": \"apitest-195b7f67\",\n    \"photoUrls\": [\n      \"https://example.com/p.jpg\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 98765,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"grader-oas3\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 712494390,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"bella\",\n    \"photoUrls\": [\n      \"https://example.org/bella.png\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"contract-taf\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 706645632,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"rex\",\n    \"photoUrls\": [\n      \"https://example.org/rex.png\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"contract-taf\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 936461206,\n    \"name\": \"hub-e2e-20261127-113302\",\n    \"photoUrls\": [],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 12345,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"dogs\"\n    },\n    \"name\": \"fluffy\",\n    \"photoUrls\": [],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"tag1\"\n      },\n      {\n        \"id\": 1,\n        \"name\": \"tag2\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 990002,\n    \"name\": \"更新前的名字\",\n    \"photoUrls\": [\n      \"https://example.com/a.jpg\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 990003,\n    \"name\": \"待删除宠物\",\n    \"photoUrls\": [\n      \"https://example.com/b.jpg\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 88000001,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"doggie\",\n    \"photoUrls\": [\n      \"https://example.com/1.jpg\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 256420834,\n    \"name\": \"hub-e2e-20261127-124439\",\n    \"photoUrls\": [],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 101,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"Buddy\",\n    \"photoUrls\": [\n      \"http://example.com/photo1.jpg\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 8,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"ai\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 9,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"doggie\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 10101,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"Demo Dog\",\n    \"photoUrls\": [\n      \"https://example.com/demo-dog.jpg\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"demo\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 424242,\n    \"name\": \"Leg0Rex\",\n    \"photoUrls\": [\n      \"/tmp/inflector3893929203528538338.tmp\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 123,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"Bull dog\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 66,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"STAR Dog\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 12,\n    \"name\": \"doggie\",\n    \"photoUrls\": [\n      \"https://example.com/photo1.jpg\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 177,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"kukur\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  },\n  {\n    \"id\": 127,\n    \"category\": {\n      \"id\": 1,\n      ",
+            "truncated": true,
+            "ms": 238
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/findByStatus - zorunlu query eksik (status)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 190,
+      "steps": [
+        {
+          "name": "GET /pet/findByStatus",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/findByStatus",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: missing required query parameter `status`\"\n}",
+            "truncated": false,
+            "ms": 189
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/findByTags - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 180,
+      "steps": [
+        {
+          "name": "GET /pet/findByTags",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/findByTags?tags=test",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "[\n  {\n    \"id\": 10,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Dogs\"\n    },\n    \"name\": \"doggie\",\n    \"photoUrls\": [],\n    \"tags\": [\n      {\n        \"id\": 1,\n        \"name\": \"test\"\n      }\n    ],\n    \"status\": \"available\"\n  }\n]",
+            "truncated": false,
+            "ms": 180
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/findByTags - zorunlu query eksik (tags)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 278,
+      "steps": [
+        {
+          "name": "GET /pet/findByTags",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/findByTags",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: missing required query parameter `tags`\"\n}",
+            "truncated": false,
+            "ms": 277
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/{petId} - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 406,
+      "steps": [
+        {
+          "name": "GET /pet/{petId}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 404, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "Pet not found",
+            "truncated": false,
+            "ms": 406
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/{petId} - olmayan kaynak (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 408,
+      "steps": [
+        {
+          "name": "GET /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "Pet not found",
+            "truncated": false,
+            "ms": 407
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/{petId} - geçersiz karakter (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 210,
+      "steps": [
+        {
+          "name": "GET /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: couldn't convert `abc` to type `class java.lang.Long`\"\n}",
+            "truncated": false,
+            "ms": 210
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pet/{petId} - id gönderilmedi (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 195,
+      "steps": [
+        {
+          "name": "GET /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/pet/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 195
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId} - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 194,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 400, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/xml",
+            "body": "No Name provided. Try again?",
+            "truncated": false,
+            "ms": 192
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId} - olmayan kaynak (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 196,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/xml",
+            "body": "No Name provided. Try again?",
+            "truncated": false,
+            "ms": 195
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId} - geçersiz karakter (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 181,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: couldn't convert `abc` to type `class java.lang.Long`\"\n}",
+            "truncated": false,
+            "ms": 180
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId} - id gönderilmedi (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 198,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: The input body `class RequestBody {\\n    description: Create a new pet in the store\\n    content: class Content {\\n        {application/json=class MediaType {\\n            schema: class ObjectSchema {\\n                class Schema {\\n                    type: object\\n                    format: null\\n                    $ref: null\\n                    description: null\\n                    title: null\\n                    multipleOf: null\\n                    maximum: null\\n                    exclusiveMaximum: null\\n                    minimum: null\\n                    exclusiveMinimum: null\\n                    maxLength: null\\n                    minLength: null\\n                    pattern: null\\n                    maxItems: null\\n                    minItems: null\\n                    uniqueItems: null\\n                    maxProperties: null\\n                    minProperties: null\\n                    required: [name, photoUrls]\\n                    not: null\\n                    properties: {id=class IntegerSchema {\\n                        class Schema {\\n                            type: integer\\n                            format: int64\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: 10\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, name=class StringSchema {\\n                        class Schema {\\n                            type: string\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                            properties: null\\n                            additionalProperties: null\\n                            nullable: null\\n                            readOnly: null\\n                            writeOnly: null\\n                            example: doggie\\n                            externalDocs: null\\n                            deprecated: null\\n                            discriminator: null\\n                            xml: null\\n                        }\\n                    }, category=class ObjectSchema {\\n                        class Schema {\\n                            type: object\\n                            format: null\\n                            $ref: null\\n                            description: null\\n                            title: null\\n                            multipleOf: null\\n                            maximum: null\\n                            exclusiveMaximum: null\\n                            minimum: null\\n                            exclusiveMinimum: null\\n                            maxLength: null\\n                            minLength: null\\n                            pattern: null\\n                            maxItems: null\\n                            minItems: null\\n                            uniqueItems: null\\n                            maxProperties: null\\n                            minProperties: null\\n                            required: null\\n                            not: null\\n                      ",
+            "truncated": true,
+            "ms": 188
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /pet/{petId} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 179,
+      "steps": [
+        {
+          "name": "DELETE /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/pet/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "Pet deleted",
+            "truncated": false,
+            "ms": 178
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /pet/{petId} - olmayan kaynak (petId)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 280,
+      "steps": [
+        {
+          "name": "DELETE /pet/{petId}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/pet/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "Pet deleted",
+            "truncated": false,
+            "ms": 279
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /pet/{petId} - geçersiz karakter (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 197,
+      "steps": [
+        {
+          "name": "DELETE /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/pet/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: couldn't convert `abc` to type `class java.lang.Long`\"\n}",
+            "truncated": false,
+            "ms": 196
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /pet/{petId} - id gönderilmedi (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 189,
+      "steps": [
+        {
+          "name": "DELETE /pet/{petId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/pet/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 189
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId}/uploadImage - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 182,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}/uploadImage",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/1/uploadImage",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "\"test\""
+          },
+          "problems": [
+            "status 415, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 415,
+            "statusText": "Unsupported Media Type",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 415,\n  \"message\": \"HTTP 415 Unsupported Media Type\"\n}",
+            "truncated": false,
+            "ms": 181
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId}/uploadImage - olmayan kaynak (petId)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 193,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}/uploadImage",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/999999999/uploadImage",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "\"test\""
+          },
+          "problems": [
+            "status 415, beklenen 404/400"
+          ],
+          "response": {
+            "status": 415,
+            "statusText": "Unsupported Media Type",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 415,\n  \"message\": \"HTTP 415 Unsupported Media Type\"\n}",
+            "truncated": false,
+            "ms": 193
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId}/uploadImage - geçersiz karakter (petId)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 199,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}/uploadImage",
+          "passed": false,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet/abc/uploadImage",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "\"test\""
+          },
+          "problems": [
+            "status 415, beklenen 400/404"
+          ],
+          "response": {
+            "status": 415,
+            "statusText": "Unsupported Media Type",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 415,\n  \"message\": \"HTTP 415 Unsupported Media Type\"\n}",
+            "truncated": false,
+            "ms": 198
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /pet/{petId}/uploadImage - id gönderilmedi (petId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 189,
+      "steps": [
+        {
+          "name": "POST /pet/{petId}/uploadImage",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/pet//uploadImage",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "\"test\""
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 404,\n  \"message\": \"HTTP 404 Not Found\"\n}",
+            "truncated": false,
+            "ms": 189
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /store/inventory - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 191,
+      "steps": [
+        {
+          "name": "GET /store/inventory",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/store/inventory",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"approved\": 78,\n  \"placed\": 11,\n  \"delivered\": 50\n}",
+            "truncated": false,
+            "ms": 190
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /store/order - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 196,
+      "steps": [
+        {
+          "name": "POST /store/order",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/store/order",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"petId\": 198772,\n  \"quantity\": 7,\n  \"shipDate\": \"2026-11-27T11:20:58.234Z\",\n  \"status\": \"approved\",\n  \"complete\": true\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"petId\": 198772,\n  \"quantity\": 7,\n  \"shipDate\": \"2026-11-27T11:20:58.234+00:00\",\n  \"status\": \"approved\",\n  \"complete\": true\n}",
+            "truncated": false,
+            "ms": 195
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /store/order/{orderId} - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 203,
+      "steps": [
+        {
+          "name": "GET /store/order/{orderId}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 404, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "Order not found",
+            "truncated": false,
+            "ms": 202
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /store/order/{orderId} - olmayan kaynak (orderId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 297,
+      "steps": [
+        {
+          "name": "GET /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "Order not found",
+            "truncated": false,
+            "ms": 296
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /store/order/{orderId} - geçersiz karakter (orderId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 322,
+      "steps": [
+        {
+          "name": "GET /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: couldn't convert `abc` to type `class java.lang.Long`\"\n}",
+            "truncated": false,
+            "ms": 322
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /store/order/{orderId} - id gönderilmedi (orderId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 206,
+      "steps": [
+        {
+          "name": "GET /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 205
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /store/order/{orderId} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 201,
+      "steps": [
+        {
+          "name": "DELETE /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/1",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /store/order/{orderId} - olmayan kaynak (orderId)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 185,
+      "steps": [
+        {
+          "name": "DELETE /store/order/{orderId}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/999999999",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 184
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /store/order/{orderId} - geçersiz karakter (orderId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 182,
+      "steps": [
+        {
+          "name": "DELETE /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/abc",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 400,
+            "statusText": "Bad Request",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 400,\n  \"message\": \"Input error: couldn't convert `abc` to type `class java.lang.Long`\"\n}",
+            "truncated": false,
+            "ms": 182
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /store/order/{orderId} - id gönderilmedi (orderId)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 193,
+      "steps": [
+        {
+          "name": "DELETE /store/order/{orderId}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/store/order/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 192
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /user - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 202,
+      "steps": [
+        {
+          "name": "POST /user",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/user",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"username\": \"theUser\",\n  \"firstName\": \"John\",\n  \"lastName\": \"James\",\n  \"email\": \"john@email.com\",\n  \"password\": \"12345\",\n  \"phone\": \"12345\",\n  \"userStatus\": 1\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "{\n  \"id\": 10,\n  \"username\": \"theUser\",\n  \"firstName\": \"John\",\n  \"lastName\": \"James\",\n  \"email\": \"john@email.com\",\n  \"password\": \"12345\",\n  \"phone\": \"12345\",\n  \"userStatus\": 1\n}",
+            "truncated": false,
+            "ms": 201
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /user/createWithList - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 201,
+      "steps": [
+        {
+          "name": "POST /user/createWithList",
+          "passed": true,
+          "request": {
+            "method": "POST",
+            "url": "https://petstore3.swagger.io/api/v3/user/createWithList",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[\n  {\n    \"id\": 10,\n    \"username\": \"theUser\",\n    \"firstName\": \"John\",\n    \"lastName\": \"James\",\n    \"email\": \"john@email.com\",\n    \"password\": \"12345\",\n    \"phone\": \"12345\",\n    \"userStatus\": 1\n  }\n]"
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "[\n  {\n    \"id\": 10,\n    \"username\": \"theUser\",\n    \"firstName\": \"John\",\n    \"lastName\": \"James\",\n    \"email\": \"john@email.com\",\n    \"password\": \"12345\",\n    \"phone\": \"12345\",\n    \"userStatus\": 1\n  }\n]",
+            "truncated": false,
+            "ms": 199
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /user/login - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 194,
+      "steps": [
+        {
+          "name": "GET /user/login",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/user/login",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "Logged in user session: 1631889707400741942",
+            "truncated": false,
+            "ms": 193
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /user/logout - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 198,
+      "steps": [
+        {
+          "name": "GET /user/logout",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/user/logout",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "application/json",
+            "body": "User logged out",
+            "truncated": false,
+            "ms": 197
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /user/{username} - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 189,
+      "steps": [
+        {
+          "name": "GET /user/{username}",
+          "passed": false,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/user/test",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 404, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "User not found",
+            "truncated": false,
+            "ms": 188
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /user/{username} - olmayan kaynak (username)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 208,
+      "steps": [
+        {
+          "name": "GET /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/user/olmayan-kayit",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/xml",
+            "body": "User not found",
+            "truncated": false,
+            "ms": 208
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /user/{username} - id gönderilmedi (username)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 192,
+      "steps": [
+        {
+          "name": "GET /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "GET",
+            "url": "https://petstore3.swagger.io/api/v3/user/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 191
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /user/{username} - happy path",
+      "type": "happy",
+      "passed": false,
+      "durationMs": 196,
+      "steps": [
+        {
+          "name": "PUT /user/{username}",
+          "passed": false,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/user/test",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"username\": \"theUser\",\n  \"firstName\": \"John\",\n  \"lastName\": \"James\",\n  \"email\": \"john@email.com\",\n  \"password\": \"12345\",\n  \"phone\": \"12345\",\n  \"userStatus\": 1\n}"
+          },
+          "problems": [
+            "status 404, beklenen 200/201/202/204"
+          ],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/json",
+            "body": "User not found",
+            "truncated": false,
+            "ms": 195
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /user/{username} - olmayan kaynak (username)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 200,
+      "steps": [
+        {
+          "name": "PUT /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/user/olmayan-kayit",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"username\": \"theUser\",\n  \"firstName\": \"John\",\n  \"lastName\": \"James\",\n  \"email\": \"john@email.com\",\n  \"password\": \"12345\",\n  \"phone\": \"12345\",\n  \"userStatus\": 1\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 404,
+            "statusText": "Not Found",
+            "contentType": "application/json",
+            "body": "User not found",
+            "truncated": false,
+            "ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /user/{username} - id gönderilmedi (username)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 197,
+      "steps": [
+        {
+          "name": "PUT /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "PUT",
+            "url": "https://petstore3.swagger.io/api/v3/user/",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\n  \"id\": 10,\n  \"username\": \"theUser\",\n  \"firstName\": \"John\",\n  \"lastName\": \"James\",\n  \"email\": \"john@email.com\",\n  \"password\": \"12345\",\n  \"phone\": \"12345\",\n  \"userStatus\": 1\n}"
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 196
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /user/{username} - happy path",
+      "type": "happy",
+      "passed": true,
+      "durationMs": 181,
+      "steps": [
+        {
+          "name": "DELETE /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/user/test",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 180
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /user/{username} - olmayan kaynak (username)",
+      "type": "negative",
+      "passed": false,
+      "durationMs": 450,
+      "steps": [
+        {
+          "name": "DELETE /user/{username}",
+          "passed": false,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/user/olmayan-kayit",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [
+            "status 200, beklenen 404/400"
+          ],
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "contentType": "",
+            "body": "",
+            "truncated": false,
+            "ms": 449
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /user/{username} - id gönderilmedi (username)",
+      "type": "negative",
+      "passed": true,
+      "durationMs": 205,
+      "steps": [
+        {
+          "name": "DELETE /user/{username}",
+          "passed": true,
+          "request": {
+            "method": "DELETE",
+            "url": "https://petstore3.swagger.io/api/v3/user/",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "problems": [],
+          "response": {
+            "status": 405,
+            "statusText": "Method Not Allowed",
+            "contentType": "application/json",
+            "body": "{\n  \"code\": 405,\n  \"message\": \"HTTP 405 Method Not Allowed\"\n}",
+            "truncated": false,
+            "ms": 205
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "test-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/demo.ts"
+  }
+}

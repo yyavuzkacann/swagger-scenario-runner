@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Test Raporu</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f5f6f8; color: #1f2430; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #5b6475; font-size: 13px; line-height: 1.6; margin-bottom: 20px; word-break: break-all; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px 20px; min-width: 130px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card .n { font-size: 28px; font-weight: 700; }
+  .card .l { font-size: 12px; color: #5b6475; text-transform: uppercase; letter-spacing: .04em; }
+  .ok { color: #1a7f37; } .bad { color: #cf222e; }
+  table { border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th, td { padding: 8px 16px; text-align: left; font-size: 13px; border-bottom: 1px solid #eef0f3; }
+  th { background: #fafbfc; }
+  .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .flt { border: 1px solid #d0d5dd; background: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .flt.on { background: #1f2430; color: #fff; border-color: #1f2430; }
+  #q { flex: 1; min-width: 200px; padding: 7px 12px; border: 1px solid #d0d5dd; border-radius: 6px; font-size: 13px; }
+  details.sc { background: #fff; border-radius: 8px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  summary { cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .b-pass { background: #dafbe1; color: #1a7f37; } .b-fail { background: #ffebe9; color: #cf222e; }
+  .name { flex: 1; font-weight: 500; word-break: break-all; } .meta { color: #6b7385; font-size: 12px; white-space: nowrap; }
+  .step { padding: 8px 14px 14px; border-top: 1px solid #eef0f3; }
+  .stepname { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .prob { margin: 0 0 8px; padding: 8px 8px 8px 26px; background: #ffebe9; color: #a40e26; border-radius: 6px; font-size: 13px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  h4 { margin: 0 0 4px; font-size: 12px; color: #5b6475; text-transform: uppercase; letter-spacing: .04em; }
+  pre { margin: 0; background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 12px; line-height: 1.5; overflow: auto; max-height: 360px; white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>API Test Raporu</h1>
+  <div class="sub">
+    Başlangıç: 26.11.2026 17:07:22 · Süre: 7.6 sn<br>
+    Swagger: https://petstore3.swagger.io/api/v3/openapi.json<br>
+    Base URL: https://petstore3.swagger.io/api/v3
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">51</div><div class="l">Toplam senaryo</div></div>
+    <div class="card"><div class="n ok">29</div><div class="l">Pass</div></div>
+    <div class="card"><div class="n bad">22</div><div class="l">Fail</div></div>
+    <div class="card"><div class="n">%56.9</div><div class="l">Başarı oranı</div></div>
+  </div>
+
+  <table>
+    <tr><th>Senaryo türü</th><th>Toplam</th><th>Pass</th><th>Fail</th></tr>
+    <tr><td>happy path</td><td>19</td><td class="ok">8</td><td class="bad">11</td></tr><tr><td>zorunlu alan eksik</td><td>4</td><td class="ok">0</td><td class="bad">4</td></tr><tr><td>body eksik</td><td>2</td><td class="ok">2</td><td class="bad">0</td></tr><tr><td>zorunlu query eksik</td><td>2</td><td class="ok">2</td><td class="bad">0</td></tr><tr><td>olmayan kaynak</td><td>9</td><td class="ok">3</td><td class="bad">6</td></tr><tr><td>geçersiz karakter</td><td>6</td><td class="ok">5</td><td class="bad">1</td></tr><tr><td>id gönderilmedi</td><td>9</td><td class="ok">9</td><td class="bad">0</td></tr>
+  </table>
+
+  <div class="bar">
+    <button class="flt on" data-s="ALL">Tümü (51)</button>
+    <button class="flt" data-s="PASS">Pass (29)</button>
+    <button class="flt" data-s="FAIL">Fail (22)</button>
+    <input id="q" placeholder="Senaryo ara (örn. /pet, id gönderilmedi)">
+  </div>
+
+  
+  <details class="sc" data-status="FAIL" data-text="put /pet - zorunlu alan eksik (name)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /pet - zorunlu alan eksik (name)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /pet</div>
+    <ul class="prob"><li>status 200, beklenen 400/422</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /pet - zorunlu alan eksik (photourls)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /pet - zorunlu alan eksik (photoUrls)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /pet</div>
+    <ul class="prob"><li>status 200, beklenen 400/422</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 145ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;photoUrls&quot;: [],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet - zorunlu alan eksik (name)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet - zorunlu alan eksik (name)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet</div>
+    <ul class="prob"><li>status 200, beklenen 400/422</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 145ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet - zorunlu alan eksik (photourls)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet - zorunlu alan eksik (photoUrls)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet</div>
+    <ul class="prob"><li>status 200, beklenen 400/422</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 145ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;photoUrls&quot;: [],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /pet/findbytags - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /pet/findByTags - happy path</span>
+      <span class="meta">happy · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /pet/findByTags</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/findByTags?tags=test
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 144ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 7823ce932c87fa1f)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /pet/{petid} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /pet/{petId} - happy path</span>
+      <span class="meta">happy · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /pet/{petId}</div>
+    <ul class="prob"><li>status 404, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 145ms</h4><pre>Pet not found</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet/{petid} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet/{petId} - happy path</span>
+      <span class="meta">happy · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet/{petId}</div>
+    <ul class="prob"><li>status 400, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 145ms</h4><pre>No Name provided. Try again?</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /pet/{petid} - olmayan kaynak (petid)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /pet/{petId} - olmayan kaynak (petId)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /pet/{petId}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/pet/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>Pet deleted</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet/{petid}/uploadimage - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet/{petId}/uploadImage - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet/{petId}/uploadImage</div>
+    <ul class="prob"><li>status 415, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/1/uploadImage
+content-type: application/json
+
+&quot;test&quot;</pre></div>
+      <div><h4>Response: 415 Unsupported Media Type · 145ms</h4><pre>{
+  &quot;code&quot;: 415,
+  &quot;message&quot;: &quot;HTTP 415 Unsupported Media Type&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet/{petid}/uploadimage - olmayan kaynak (petid)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet/{petId}/uploadImage - olmayan kaynak (petId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet/{petId}/uploadImage</div>
+    <ul class="prob"><li>status 415, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/999999999/uploadImage
+content-type: application/json
+
+&quot;test&quot;</pre></div>
+      <div><h4>Response: 415 Unsupported Media Type · 144ms</h4><pre>{
+  &quot;code&quot;: 415,
+  &quot;message&quot;: &quot;HTTP 415 Unsupported Media Type&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /pet/{petid}/uploadimage - geçersiz karakter (petid)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /pet/{petId}/uploadImage - geçersiz karakter (petId)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /pet/{petId}/uploadImage</div>
+    <ul class="prob"><li>status 415, beklenen 400/404</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/abc/uploadImage
+content-type: application/json
+
+&quot;test&quot;</pre></div>
+      <div><h4>Response: 415 Unsupported Media Type · 146ms</h4><pre>{
+  &quot;code&quot;: 415,
+  &quot;message&quot;: &quot;HTTP 415 Unsupported Media Type&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /store/inventory - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /store/inventory - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /store/inventory</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/store/inventory
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 145ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 4934731f282dffb0)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /store/order/{orderid} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /store/order/{orderId} - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /store/order/{orderId}</div>
+    <ul class="prob"><li>status 404, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/store/order/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 143ms</h4><pre>Order not found</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /store/order/{orderid} - olmayan kaynak (orderid)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /store/order/{orderId} - olmayan kaynak (orderId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /store/order/{orderId}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/store/order/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /user - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /user - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /user</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/user
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;username&quot;: &quot;theUser&quot;,
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;James&quot;,
+  &quot;email&quot;: &quot;john@email.com&quot;,
+  &quot;password&quot;: &quot;12345&quot;,
+  &quot;phone&quot;: &quot;12345&quot;,
+  &quot;userStatus&quot;: 1
+}</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 144ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 9369262e74a59c2e)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="post /user/createwithlist - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">POST /user/createWithList - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ POST /user/createWithList</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/user/createWithList
+content-type: application/json
+
+[
+  {
+    &quot;id&quot;: 10,
+    &quot;username&quot;: &quot;theUser&quot;,
+    &quot;firstName&quot;: &quot;John&quot;,
+    &quot;lastName&quot;: &quot;James&quot;,
+    &quot;email&quot;: &quot;john@email.com&quot;,
+    &quot;password&quot;: &quot;12345&quot;,
+    &quot;phone&quot;: &quot;12345&quot;,
+    &quot;userStatus&quot;: 1
+  }
+]</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 144ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 5a4f21d5c54216b6)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /user/{username} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /user/{username} - happy path</span>
+      <span class="meta">happy · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/user/test
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 143ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: c417062926784bd1)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /user/{username} - olmayan kaynak (username)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /user/{username} - olmayan kaynak (username)</span>
+      <span class="meta">negative · 143ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/user/olmayan-kayit
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 143ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: a0770e275655ad2d)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /user/{username} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /user/{username} - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/user/test
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;username&quot;: &quot;theUser&quot;,
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;James&quot;,
+  &quot;email&quot;: &quot;john@email.com&quot;,
+  &quot;password&quot;: &quot;12345&quot;,
+  &quot;phone&quot;: &quot;12345&quot;,
+  &quot;userStatus&quot;: 1
+}</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 144ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 02b84c47e057caba)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /user/{username} - olmayan kaynak (username)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /user/{username} - olmayan kaynak (username)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/user/olmayan-kayit
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;username&quot;: &quot;theUser&quot;,
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;James&quot;,
+  &quot;email&quot;: &quot;john@email.com&quot;,
+  &quot;password&quot;: &quot;12345&quot;,
+  &quot;phone&quot;: &quot;12345&quot;,
+  &quot;userStatus&quot;: 1
+}</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 145ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: 87a6a391457d1e18)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /user/{username} - happy path" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /user/{username} - happy path</span>
+      <span class="meta">happy · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 200/201/202/204</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/user/test
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 143ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: e0ae561d5ed7a6b4)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /user/{username} - olmayan kaynak (username)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /user/{username} - olmayan kaynak (username)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /user/{username}</div>
+    <ul class="prob"><li>status 500, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/user/olmayan-kayit
+content-type: application/json</pre></div>
+      <div><h4>Response: 500 Internal Server Error · 145ms</h4><pre>{
+  &quot;code&quot;: 500,
+  &quot;message&quot;: &quot;There was an error processing your request. It has been logged (ID: ff59908e07251184)&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /pet - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /pet - happy path</span>
+      <span class="meta">happy · 147ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /pet</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 146ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /pet - body eksik">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /pet - body eksik</span>
+      <span class="meta">negative · 295ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /pet</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/pet
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 151ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: The input body `class RequestBody {\n    description: Update an existent pet in the store\n    content: class Content {\n        {application/json=class MediaType {\n            schema: class ObjectSchema {\n                class Schema {\n                    type: object\n                    format: null\n                    $ref: null\n                    description: null\n                    title: null\n                    multipleOf: null\n                    maximum: null\n                    exclusiveMaximum: null\n                    minimum: null\n                    exclusiveMinimum: null\n                    maxLength: null\n                    minLength: null\n                    pattern: null\n                    maxItems: null\n                    minItems: null\n                    uniqueItems: null\n                    maxProperties: null\n                    minProperties: null\n                    required: [name, photoUrls]\n                    not: null\n                    properties: {id=class IntegerSchema {\n                        class Schema {\n                            type: integer\n                            format: int64\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: 10\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, name=class StringSchema {\n                        class Schema {\n                            type: string\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: doggie\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, category=class ObjectSchema {\n                        class Schema {\n                            type: object\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet - happy path</span>
+      <span class="meta">happy · 147ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 146ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;category&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Dogs&quot;
+  },
+  &quot;name&quot;: &quot;doggie&quot;,
+  &quot;photoUrls&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;
+    }
+  ],
+  &quot;status&quot;: &quot;available&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet - body eksik">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet - body eksik</span>
+      <span class="meta">negative · 151ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 149ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: The input body `class RequestBody {\n    description: Create a new pet in the store\n    content: class Content {\n        {application/json=class MediaType {\n            schema: class ObjectSchema {\n                class Schema {\n                    type: object\n                    format: null\n                    $ref: null\n                    description: null\n                    title: null\n                    multipleOf: null\n                    maximum: null\n                    exclusiveMaximum: null\n                    minimum: null\n                    exclusiveMinimum: null\n                    maxLength: null\n                    minLength: null\n                    pattern: null\n                    maxItems: null\n                    minItems: null\n                    uniqueItems: null\n                    maxProperties: null\n                    minProperties: null\n                    required: [name, photoUrls]\n                    not: null\n                    properties: {id=class IntegerSchema {\n                        class Schema {\n                            type: integer\n                            format: int64\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: 10\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, name=class StringSchema {\n                        class Schema {\n                            type: string\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: doggie\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, category=class ObjectSchema {\n                        class Schema {\n                            type: object\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                      
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/findbystatus - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/findByStatus - happy path</span>
+      <span class="meta">happy · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/findByStatus</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/findByStatus?status=available
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 146ms</h4><pre>[
+  {
+    &quot;id&quot;: 7,
+    &quot;category&quot;: {
+      &quot;id&quot;: 4,
+      &quot;name&quot;: &quot;Lions&quot;
+    },
+    &quot;name&quot;: &quot;Lion 1&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;url1&quot;,
+      &quot;url2&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;tag1&quot;
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;name&quot;: &quot;tag2&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;category&quot;: {
+      &quot;id&quot;: 4,
+      &quot;name&quot;: &quot;Lions&quot;
+    },
+    &quot;name&quot;: &quot;Lion 2&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;url1&quot;,
+      &quot;url2&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;tag2&quot;
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;name&quot;: &quot;tag3&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 2026112602,
+    &quot;name&quot;: &quot;TMH-Demo-Pet&quot;,
+    &quot;photoUrls&quot;: [],
+    &quot;tags&quot;: [],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 734821,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;Biscuit 4821&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.com/photos/biscuit-4821.jpg&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 4821,
+        &quot;name&quot;: &quot;sample&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 368625543,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;bella&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.org/bella.png&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;contract-taf&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 699535173,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;rex&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.org/rex.png&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;contract-taf&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 9223372036854776000,
+    &quot;name&quot;: &quot;MaxIdPet&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;http://example.com/max.jpg&quot;
+    ],
+    &quot;tags&quot;: [],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;doggie&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;http://example.com/photo.jpg&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;tag1&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 7310501,
+    &quot;name&quot;: &quot;Flowgear Rex&quot;,
+    &quot;photoUrls&quot;: [],
+    &quot;tags&quot;: [],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 12345,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;dogs&quot;
+    },
+    &quot;name&quot;: &quot;fluffy&quot;,
+    &quot;photoUrls&quot;: [],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;name&quot;: &quot;tag1&quot;
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;tag2&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 987654500,
+    &quot;name&quot;: &quot;PathParamDog&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;test&quot;
+    ],
+    &quot;tags&quot;: [],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 115721012,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 189017294,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 191867141,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 160377255,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 158283753,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 189575687,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 119849126,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 136430953,
+    &quot;name&quot;: &quot;Dogs&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;ttZsYx&quot;
+    ],
+    &quot;tags&quot;: [
+      &quot;FWvcfC&quot;
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 20261126,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;dog&quot;
+    },
+    &quot;name&quot;: &quot;旺财&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.com/pets/wangcai.jpg&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;cute&quot;
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;name&quot;: &quot;friendly&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;Ram&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;string&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;name&quot;: &quot;string&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;photoUrls&quot;: [
+      &quot;string&quot;
+    ],
+    &quot;tags&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;name&quot;: &quot;string&quot;
+      }
+    ],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 771001,
+    &quot;name&quot;: &quot;ProbeRex&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.com/p.jpg&quot;
+    ],
+    &quot;tags&quot;: [],
+    &quot;status&quot;: &quot;available&quot;
+  },
+  {
+    &quot;id&quot;: 987654,
+    &quot;category&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Dogs&quot;
+    },
+    &quot;name&quot;: &quot;QA_Doggie&quot;,
+    &quot;photoUrls&quot;: [
+      &quot;https://example.com/dog.jpg&quot;
+    ],
+    &quot;tags&quot;:
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/findbystatus - zorunlu query eksik (status)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/findByStatus - zorunlu query eksik (status)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/findByStatus</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/findByStatus
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 143ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: missing required query parameter `status`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/findbytags - zorunlu query eksik (tags)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/findByTags - zorunlu query eksik (tags)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/findByTags</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/findByTags
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 144ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: missing required query parameter `tags`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/{petid} - olmayan kaynak (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/{petId} - olmayan kaynak (petId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 144ms</h4><pre>Pet not found</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/{petid} - geçersiz karakter (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/{petId} - geçersiz karakter (petId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 144ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: couldn&#39;t convert `abc` to type `class java.lang.Long`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /pet/{petid} - id gönderilmedi (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /pet/{petId} - id gönderilmedi (petId)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/pet/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 144ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet/{petid} - olmayan kaynak (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet/{petId} - olmayan kaynak (petId)</span>
+      <span class="meta">negative · 143ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 143ms</h4><pre>No Name provided. Try again?</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet/{petid} - geçersiz karakter (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet/{petId} - geçersiz karakter (petId)</span>
+      <span class="meta">negative · 143ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 143ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: couldn&#39;t convert `abc` to type `class java.lang.Long`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet/{petid} - id gönderilmedi (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet/{petId} - id gönderilmedi (petId)</span>
+      <span class="meta">negative · 148ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet/
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 147ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: The input body `class RequestBody {\n    description: Create a new pet in the store\n    content: class Content {\n        {application/json=class MediaType {\n            schema: class ObjectSchema {\n                class Schema {\n                    type: object\n                    format: null\n                    $ref: null\n                    description: null\n                    title: null\n                    multipleOf: null\n                    maximum: null\n                    exclusiveMaximum: null\n                    minimum: null\n                    exclusiveMinimum: null\n                    maxLength: null\n                    minLength: null\n                    pattern: null\n                    maxItems: null\n                    minItems: null\n                    uniqueItems: null\n                    maxProperties: null\n                    minProperties: null\n                    required: [name, photoUrls]\n                    not: null\n                    properties: {id=class IntegerSchema {\n                        class Schema {\n                            type: integer\n                            format: int64\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: 10\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, name=class StringSchema {\n                        class Schema {\n                            type: string\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                            properties: null\n                            additionalProperties: null\n                            nullable: null\n                            readOnly: null\n                            writeOnly: null\n                            example: doggie\n                            externalDocs: null\n                            deprecated: null\n                            discriminator: null\n                            xml: null\n                        }\n                    }, category=class ObjectSchema {\n                        class Schema {\n                            type: object\n                            format: null\n                            $ref: null\n                            description: null\n                            title: null\n                            multipleOf: null\n                            maximum: null\n                            exclusiveMaximum: null\n                            minimum: null\n                            exclusiveMinimum: null\n                            maxLength: null\n                            minLength: null\n                            pattern: null\n                            maxItems: null\n                            minItems: null\n                            uniqueItems: null\n                            maxProperties: null\n                            minProperties: null\n                            required: null\n                            not: null\n                      
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /pet/{petid} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /pet/{petId} - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/pet/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>Pet deleted</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /pet/{petid} - geçersiz karakter (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /pet/{petId} - geçersiz karakter (petId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/pet/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 144ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: couldn&#39;t convert `abc` to type `class java.lang.Long`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /pet/{petid} - id gönderilmedi (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /pet/{petId} - id gönderilmedi (petId)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /pet/{petId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/pet/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 145ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /pet/{petid}/uploadimage - id gönderilmedi (petid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /pet/{petId}/uploadImage - id gönderilmedi (petId)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /pet/{petId}/uploadImage</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/pet//uploadImage
+content-type: application/json
+
+&quot;test&quot;</pre></div>
+      <div><h4>Response: 404 Not Found · 145ms</h4><pre>{
+  &quot;code&quot;: 404,
+  &quot;message&quot;: &quot;HTTP 404 Not Found&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /store/order - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /store/order - happy path</span>
+      <span class="meta">happy · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /store/order</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://petstore3.swagger.io/api/v3/store/order
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;petId&quot;: 198772,
+  &quot;quantity&quot;: 7,
+  &quot;shipDate&quot;: &quot;2026-11-26T14:07:22.074Z&quot;,
+  &quot;status&quot;: &quot;approved&quot;,
+  &quot;complete&quot;: true
+}</pre></div>
+      <div><h4>Response: 200 OK · 146ms</h4><pre>{
+  &quot;id&quot;: 10,
+  &quot;petId&quot;: 198772,
+  &quot;quantity&quot;: 7,
+  &quot;shipDate&quot;: &quot;2026-11-26T14:07:22.074+00:00&quot;,
+  &quot;status&quot;: &quot;approved&quot;,
+  &quot;complete&quot;: true
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /store/order/{orderid} - olmayan kaynak (orderid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /store/order/{orderId} - olmayan kaynak (orderId)</span>
+      <span class="meta">negative · 146ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/store/order/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 146ms</h4><pre>Order not found</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /store/order/{orderid} - geçersiz karakter (orderid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /store/order/{orderId} - geçersiz karakter (orderId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/store/order/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 144ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: couldn&#39;t convert `abc` to type `class java.lang.Long`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /store/order/{orderid} - id gönderilmedi (orderid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /store/order/{orderId} - id gönderilmedi (orderId)</span>
+      <span class="meta">negative · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/store/order/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 144ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /store/order/{orderid} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /store/order/{orderId} - happy path</span>
+      <span class="meta">happy · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/store/order/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /store/order/{orderid} - geçersiz karakter (orderid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /store/order/{orderId} - geçersiz karakter (orderId)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/store/order/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 143ms</h4><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;Input error: couldn&#39;t convert `abc` to type `class java.lang.Long`&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /store/order/{orderid} - id gönderilmedi (orderid)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /store/order/{orderId} - id gönderilmedi (orderId)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /store/order/{orderId}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/store/order/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 143ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /user/login - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /user/login - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /user/login</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/user/login
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 144ms</h4><pre>Logged in user session: 7527968497597891023</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /user/logout - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /user/logout - happy path</span>
+      <span class="meta">happy · 145ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /user/logout</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/user/logout
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 143ms</h4><pre>User logged out</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /user/{username} - id gönderilmedi (username)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /user/{username} - id gönderilmedi (username)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /user/{username}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://petstore3.swagger.io/api/v3/user/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 143ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /user/{username} - id gönderilmedi (username)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /user/{username} - id gönderilmedi (username)</span>
+      <span class="meta">negative · 144ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /user/{username}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://petstore3.swagger.io/api/v3/user/
+content-type: application/json
+
+{
+  &quot;id&quot;: 10,
+  &quot;username&quot;: &quot;theUser&quot;,
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;James&quot;,
+  &quot;email&quot;: &quot;john@email.com&quot;,
+  &quot;password&quot;: &quot;12345&quot;,
+  &quot;phone&quot;: &quot;12345&quot;,
+  &quot;userStatus&quot;: 1
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 142ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /user/{username} - id gönderilmedi (username)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /user/{username} - id gönderilmedi (username)</span>
+      <span class="meta">negative · 142ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /user/{username}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://petstore3.swagger.io/api/v3/user/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 142ms</h4><pre>{
+  &quot;code&quot;: 405,
+  &quot;message&quot;: &quot;HTTP 405 Method Not Allowed&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+</div>
+<script>
+  var status = 'ALL';
+  var q = document.getElementById('q');
+  function apply() {
+    var t = q.value.toLowerCase();
+    document.querySelectorAll('.sc').forEach(function (el) {
+      var okS = status === 'ALL' || el.dataset.status === status;
+      var okT = !t || el.dataset.text.indexOf(t) > -1;
+      el.style.display = okS && okT ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt').forEach(function (b) {
+    b.onclick = function () {
+      status = b.dataset.s;
+      document.querySelectorAll('.flt').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      apply();
+    };
+  });
+  q.oninput = apply;
+</script>
+</body>
+</html>

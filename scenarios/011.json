@@ -1,0 +1,23 @@
+{
+  "name": "GET /pet/findByTags - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "GET /pet/findByTags",
+      "method": "GET",
+      "path": "/pet/findByTags",
+      "query": {
+        "tags": "test"
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

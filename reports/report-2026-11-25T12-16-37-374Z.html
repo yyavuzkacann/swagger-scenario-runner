@@ -1,0 +1,3516 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Test Raporu</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f5f6f8; color: #1f2430; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #5b6475; font-size: 13px; line-height: 1.6; margin-bottom: 20px; word-break: break-all; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px 20px; min-width: 130px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card .n { font-size: 28px; font-weight: 700; }
+  .card .l { font-size: 12px; color: #5b6475; text-transform: uppercase; letter-spacing: .04em; }
+  .ok { color: #1a7f37; } .bad { color: #cf222e; }
+  table { border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th, td { padding: 8px 16px; text-align: left; font-size: 13px; border-bottom: 1px solid #eef0f3; }
+  th { background: #fafbfc; }
+  .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .flt { border: 1px solid #d0d5dd; background: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .flt.on { background: #1f2430; color: #fff; border-color: #1f2430; }
+  #q { flex: 1; min-width: 200px; padding: 7px 12px; border: 1px solid #d0d5dd; border-radius: 6px; font-size: 13px; }
+  details.sc { background: #fff; border-radius: 8px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  summary { cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .b-pass { background: #dafbe1; color: #1a7f37; } .b-fail { background: #ffebe9; color: #cf222e; }
+  .name { flex: 1; font-weight: 500; word-break: break-all; } .meta { color: #6b7385; font-size: 12px; white-space: nowrap; }
+  .step { padding: 8px 14px 14px; border-top: 1px solid #eef0f3; }
+  .stepname { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .prob { margin: 0 0 8px; padding: 8px 8px 8px 26px; background: #ffebe9; color: #a40e26; border-radius: 6px; font-size: 13px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  h4 { margin: 0 0 4px; font-size: 12px; color: #5b6475; text-transform: uppercase; letter-spacing: .04em; }
+  pre { margin: 0; background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 12px; line-height: 1.5; overflow: auto; max-height: 360px; white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>API Test Raporu</h1>
+  <div class="sub">
+    Başlangıç: 25.11.2026 15:16:32 · Süre: 5.0 sn<br>
+    Swagger: https://fakerestapi.azurewebsites.net/swagger/v1/swagger.json<br>
+    Base URL: https://fakerestapi.azurewebsites.net
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">78</div><div class="l">Toplam senaryo</div></div>
+    <div class="card"><div class="n ok">61</div><div class="l">Pass</div></div>
+    <div class="card"><div class="n bad">17</div><div class="l">Fail</div></div>
+    <div class="card"><div class="n">%78.2</div><div class="l">Başarı oranı</div></div>
+  </div>
+
+  <table>
+    <tr><th>Senaryo türü</th><th>Toplam</th><th>Pass</th><th>Fail</th></tr>
+    <tr><td>happy path</td><td>27</td><td class="ok">27</td><td class="bad">0</td></tr><tr><td>olmayan kaynak</td><td>17</td><td class="ok">5</td><td class="bad">12</td></tr><tr><td>geçersiz karakter</td><td>17</td><td class="ok">17</td><td class="bad">0</td></tr><tr><td>id gönderilmedi</td><td>17</td><td class="ok">12</td><td class="bad">5</td></tr>
+  </table>
+
+  <div class="bar">
+    <button class="flt on" data-s="ALL">Tümü (78)</button>
+    <button class="flt" data-s="PASS">Pass (61)</button>
+    <button class="flt" data-s="FAIL">Fail (17)</button>
+    <input id="q" placeholder="Senaryo ara (örn. /pet, id gönderilmedi)">
+  </div>
+
+  
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/activities/{id} - id gönderilmedi (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/Activities/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/Activities/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 400/404/405</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Activities/
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Activity 1&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T13:16:32.9421571+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;Activity 2&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T14:16:32.9421599+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;title&quot;: &quot;Activity 3&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T15:16:32.9421604+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;title&quot;: &quot;Activity 4&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T16:16:32.9421607+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;title&quot;: &quot;Activity 5&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T17:16:32.942161+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;title&quot;: &quot;Activity 6&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T18:16:32.9421617+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;Activity 7&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T19:16:32.942162+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;title&quot;: &quot;Activity 8&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T20:16:32.9421623+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;title&quot;: &quot;Activity 9&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T21:16:32.9421626+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;title&quot;: &quot;Activity 10&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T22:16:32.9421631+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;title&quot;: &quot;Activity 11&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T23:16:32.9421634+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;title&quot;: &quot;Activity 12&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T00:16:32.9421638+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;title&quot;: &quot;Activity 13&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T01:16:32.9421641+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;title&quot;: &quot;Activity 14&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T02:16:32.9421645+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;title&quot;: &quot;Activity 15&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T03:16:32.9421648+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;title&quot;: &quot;Activity 16&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T04:16:32.9421652+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;title&quot;: &quot;Activity 17&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T05:16:32.9421654+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;title&quot;: &quot;Activity 18&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T06:16:32.9421658+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;title&quot;: &quot;Activity 19&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T07:16:32.9421662+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;title&quot;: &quot;Activity 20&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T08:16:32.9421665+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;title&quot;: &quot;Activity 21&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T09:16:32.9421668+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;title&quot;: &quot;Activity 22&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T10:16:32.9421672+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;title&quot;: &quot;Activity 23&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T11:16:32.9421675+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;title&quot;: &quot;Activity 24&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T12:16:32.9421678+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;title&quot;: &quot;Activity 25&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T13:16:32.9421681+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;title&quot;: &quot;Activity 26&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T14:16:32.9421684+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;title&quot;: &quot;Activity 27&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T15:16:32.9421688+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;title&quot;: &quot;Activity 28&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T16:16:32.9421691+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;title&quot;: &quot;Activity 29&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T17:16:32.9421695+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;title&quot;: &quot;Activity 30&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T18:16:32.9421698+00:00&quot;,
+    &quot;completed&quot;: true
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /api/v1/activities/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /api/v1/Activities/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 65ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /api/v1/Activities/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+      <div><h4>Response: 200 OK · 63ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /api/v1/activities/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /api/v1/Activities/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /api/v1/Activities/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/authors/authors/books/{idbook} - olmayan kaynak (idbook)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/Authors/authors/books/{idBook} - olmayan kaynak (idBook)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/Authors/authors/books/{idBook}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>[]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/authors/{id} - id gönderilmedi (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/Authors/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/Authors/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 400/404/405</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 1&quot;,
+    &quot;lastName&quot;: &quot;Last Name 1&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 2&quot;,
+    &quot;lastName&quot;: &quot;Last Name 2&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;idBook&quot;: 2,
+    &quot;firstName&quot;: &quot;First Name 3&quot;,
+    &quot;lastName&quot;: &quot;Last Name 3&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;idBook&quot;: 2,
+    &quot;firstName&quot;: &quot;First Name 4&quot;,
+    &quot;lastName&quot;: &quot;Last Name 4&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 5&quot;,
+    &quot;lastName&quot;: &quot;Last Name 5&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 6&quot;,
+    &quot;lastName&quot;: &quot;Last Name 6&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 7&quot;,
+    &quot;lastName&quot;: &quot;Last Name 7&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 8&quot;,
+    &quot;lastName&quot;: &quot;Last Name 8&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 9&quot;,
+    &quot;lastName&quot;: &quot;Last Name 9&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 10&quot;,
+    &quot;lastName&quot;: &quot;Last Name 10&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 11&quot;,
+    &quot;lastName&quot;: &quot;Last Name 11&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;idBook&quot;: 5,
+    &quot;firstName&quot;: &quot;First Name 12&quot;,
+    &quot;lastName&quot;: &quot;Last Name 12&quot;
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;idBook&quot;: 5,
+    &quot;firstName&quot;: &quot;First Name 13&quot;,
+    &quot;lastName&quot;: &quot;Last Name 13&quot;
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 14&quot;,
+    &quot;lastName&quot;: &quot;Last Name 14&quot;
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 15&quot;,
+    &quot;lastName&quot;: &quot;Last Name 15&quot;
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 16&quot;,
+    &quot;lastName&quot;: &quot;Last Name 16&quot;
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 17&quot;,
+    &quot;lastName&quot;: &quot;Last Name 17&quot;
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 18&quot;,
+    &quot;lastName&quot;: &quot;Last Name 18&quot;
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 19&quot;,
+    &quot;lastName&quot;: &quot;Last Name 19&quot;
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 20&quot;,
+    &quot;lastName&quot;: &quot;Last Name 20&quot;
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 21&quot;,
+    &quot;lastName&quot;: &quot;Last Name 21&quot;
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 22&quot;,
+    &quot;lastName&quot;: &quot;Last Name 22&quot;
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 23&quot;,
+    &quot;lastName&quot;: &quot;Last Name 23&quot;
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 24&quot;,
+    &quot;lastName&quot;: &quot;Last Name 24&quot;
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 25&quot;,
+    &quot;lastName&quot;: &quot;Last Name 25&quot;
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 26&quot;,
+    &quot;lastName&quot;: &quot;Last Name 26&quot;
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 27&quot;,
+    &quot;lastName&quot;: &quot;Last Name 27&quot;
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 28&quot;,
+    &quot;lastName&quot;: &quot;Last Name 28&quot;
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 29&quot;,
+    &quot;lastName&quot;: &quot;Last Name 29&quot;
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 30&quot;,
+    &quot;lastName&quot;: &quot;Last Name 30&quot;
+  },
+  {
+    &quot;id&quot;: 31,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 31&quot;,
+    &quot;lastName&quot;: &quot;Last Name 31&quot;
+  },
+  {
+    &quot;id&quot;: 32,
+    &quot;idBook&quot;: 12,
+    &quot;firstName&quot;: &quot;First Name 32&quot;,
+    &quot;lastName&quot;: &quot;Last Name 32&quot;
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;idBook&quot;: 12,
+    &quot;firstName&quot;: &quot;First Name 33&quot;,
+    &quot;lastName&quot;: &quot;Last Name 33&quot;
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;idBook&quot;: 12,
+    &quot;firstName&quot;: &quot;First Name 34&quot;,
+    &quot;lastName&quot;: &quot;Last Name 34&quot;
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;idBook&quot;: 13,
+    &quot;firstName&quot;: &quot;First Name 35&quot;,
+    &quot;lastName&quot;: &quot;Last Name 35&quot;
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;idBook&quot;: 13,
+    &quot;firstName&quot;: &quot;First Name 36&quot;,
+    &quot;lastName&quot;: &quot;Last Name 36&quot;
+  },
+  {
+    &quot;id&quot;: 37,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 37&quot;,
+    &quot;lastName&quot;: &quot;Last Name 37&quot;
+  },
+  {
+    &quot;id&quot;: 38,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 38&quot;,
+    &quot;lastName&quot;: &quot;Last Name 38&quot;
+  },
+  {
+    &quot;id&quot;: 39,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 39&quot;,
+    &quot;lastName&quot;: &quot;Last Name 39&quot;
+  },
+  {
+    &quot;id&quot;: 40,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 40&quot;,
+    &quot;lastName&quot;: &quot;Last Name 40&quot;
+  },
+  {
+    &quot;id&quot;: 41,
+    &quot;idBook&quot;: 15,
+    &quot;firstName&quot;: &quot;First Name 41&quot;,
+    &quot;lastName&quot;: &quot;Last Name 41&quot;
+  },
+  {
+    &quot;id&quot;: 42,
+    &quot;idBook&quot;: 15,
+    &quot;firstName&quot;: &quot;First Name 42&quot;,
+    &quot;lastName&quot;: &quot;Last Name 42&quot;
+  },
+  {
+    &quot;id&quot;: 43,
+    &quot;idBook&quot;: 15,
+    &quot;firstName&quot;: &quot;First Name 43&quot;,
+    &quot;lastName&quot;: &quot;Last Name 43&quot;
+  },
+  {
+    &quot;id&quot;: 44,
+    &quot;idBook&quot;: 16,
+    &quot;firstName&quot;: &quot;First Name 44&quot;,
+    &quot;lastName&quot;: &quot;Last Name 44&quot;
+  },
+  {
+    &quot;id&quot;: 45,
+    &quot;idBook&quot;: 16,
+    &quot;firstName&quot;: &quot;First Name 45&quot;,
+    &quot;lastName&quot;: &quot;Last Name 45&quot;
+  },
+  {
+    &quot;id&quot;: 46,
+    &quot;idBook&quot;: 16,
+    &quot;firstName&quot;: &quot;First Name 46&quot;,
+    &quot;lastName&quot;: &quot;Last Name 46&quot;
+  },
+  {
+    &quot;id&quot;: 47,
+    &quot;idBook&quot;: 17,
+    &quot;firstName&quot;: &quot;First Name 47&quot;,
+    &quot;lastName&quot;: &quot;Last Name 47&quot;
+  },
+  {
+    &quot;id&quot;: 48,
+    &quot;idBook&quot;: 17,
+    &quot;firstName&quot;: &quot;First Name 48
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /api/v1/authors/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /api/v1/Authors/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /api/v1/Authors/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /api/v1/authors/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /api/v1/Authors/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /api/v1/Authors/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/books/{id} - id gönderilmedi (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/Books/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 86ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/Books/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 400/404/405</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Books/
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 63ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Book 1&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 100,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-24T12:16:34.9411644+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;Book 2&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 200,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-23T12:16:34.9411728+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;title&quot;: &quot;Book 3&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 300,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-22T12:16:34.9411796+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;title&quot;: &quot;Book 4&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 400,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-21T12:16:34.9411861+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;title&quot;: &quot;Book 5&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 500,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-20T12:16:34.9411937+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;title&quot;: &quot;Book 6&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 600,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-19T12:16:34.9412004+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;Book 7&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 700,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-18T12:16:34.9412078+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;title&quot;: &quot;Book 8&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 800,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-17T12:16:34.9412142+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;title&quot;: &quot;Book 9&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 900,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-16T12:16:34.9412217+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;title&quot;: &quot;Book 10&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 1000,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lore
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /api/v1/books/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /api/v1/Books/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /api/v1/Books/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Books/999999999
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.410Z&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.41Z&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /api/v1/books/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /api/v1/Books/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /api/v1/Books/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Books/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/coverphotos/books/covers/{idbook} - olmayan kaynak (idbook)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/CoverPhotos/books/covers/{idBook} - olmayan kaynak (idBook)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/CoverPhotos/books/covers/{idBook}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>[]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/coverphotos/{id} - id gönderilmedi (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/CoverPhotos/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/CoverPhotos/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 400/404/405</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 1&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;idBook&quot;: 2,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 2&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;idBook&quot;: 3,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 3&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;idBook&quot;: 4,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 4&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;idBook&quot;: 5,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 5&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;idBook&quot;: 6,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 6&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;idBook&quot;: 7,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 7&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;idBook&quot;: 8,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 8&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;idBook&quot;: 9,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 9&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;idBook&quot;: 10,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 10&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;idBook&quot;: 11,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 11&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;idBook&quot;: 12,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 12&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;idBook&quot;: 13,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 13&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;idBook&quot;: 14,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 14&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;idBook&quot;: 15,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 15&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;idBook&quot;: 16,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 16&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;idBook&quot;: 17,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 17&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;idBook&quot;: 18,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 18&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;idBook&quot;: 19,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 19&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;idBook&quot;: 20,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 20&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;idBook&quot;: 21,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 21&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;idBook&quot;: 22,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 22&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;idBook&quot;: 23,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 23&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;idBook&quot;: 24,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 24&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;idBook&quot;: 25,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 25&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;idBook&quot;: 26,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 26&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;idBook&quot;: 27,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 27&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;idBook&quot;: 28,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 28&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;idBook&quot;: 29,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 29&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;idBook&quot;: 30,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 30&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 31,
+    &quot;idBook&quot;: 31,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 31&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 32,
+    &quot;idBook&quot;: 32,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 32&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;idBook&quot;: 33,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 33&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;idBook&quot;: 34,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 34&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;idBook&quot;: 35,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 35&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;idBook&quot;: 36,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 36&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 37,
+    &quot;idBook&quot;: 37,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 37&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 38,
+    &quot;idBook&quot;: 38,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 38&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 39,
+    &quot;idBook&quot;: 39,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 39&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 40,
+    &quot;idBook&quot;: 40,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 40&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 41,
+    &quot;id
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /api/v1/coverphotos/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /api/v1/CoverPhotos/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /api/v1/CoverPhotos/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /api/v1/coverphotos/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /api/v1/CoverPhotos/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /api/v1/CoverPhotos/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="get /api/v1/users/{id} - id gönderilmedi (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">GET /api/v1/Users/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 64ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ GET /api/v1/Users/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 400/404/405</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Users/
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 63ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;userName&quot;: &quot;User 1&quot;,
+    &quot;password&quot;: &quot;Password1&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;userName&quot;: &quot;User 2&quot;,
+    &quot;password&quot;: &quot;Password2&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;userName&quot;: &quot;User 3&quot;,
+    &quot;password&quot;: &quot;Password3&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;userName&quot;: &quot;User 4&quot;,
+    &quot;password&quot;: &quot;Password4&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;userName&quot;: &quot;User 5&quot;,
+    &quot;password&quot;: &quot;Password5&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;userName&quot;: &quot;User 6&quot;,
+    &quot;password&quot;: &quot;Password6&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;userName&quot;: &quot;User 7&quot;,
+    &quot;password&quot;: &quot;Password7&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;userName&quot;: &quot;User 8&quot;,
+    &quot;password&quot;: &quot;Password8&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;userName&quot;: &quot;User 9&quot;,
+    &quot;password&quot;: &quot;Password9&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;userName&quot;: &quot;User 10&quot;,
+    &quot;password&quot;: &quot;Password10&quot;
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="put /api/v1/users/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">PUT /api/v1/Users/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ PUT /api/v1/Users/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Users/999999999
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="FAIL" data-text="delete /api/v1/users/{id} - olmayan kaynak (id)" open>
+    <summary>
+      <span class="badge b-fail">FAIL</span>
+      <span class="name">DELETE /api/v1/Users/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✗ DELETE /api/v1/Users/{id}</div>
+    <ul class="prob"><li>status 200, beklenen 404/400</li></ul>
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Users/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 56ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/activities - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Activities - happy path</span>
+      <span class="meta">happy · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Activities</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Activities
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Activity 1&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T13:16:32.5473461+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;Activity 2&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T14:16:32.5473482+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;title&quot;: &quot;Activity 3&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T15:16:32.5473486+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;title&quot;: &quot;Activity 4&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T16:16:32.5473488+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;title&quot;: &quot;Activity 5&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T17:16:32.547349+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;title&quot;: &quot;Activity 6&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T18:16:32.5473494+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;Activity 7&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T19:16:32.5473497+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;title&quot;: &quot;Activity 8&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T20:16:32.5473498+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;title&quot;: &quot;Activity 9&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T21:16:32.54735+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;title&quot;: &quot;Activity 10&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T22:16:32.5473504+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;title&quot;: &quot;Activity 11&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-25T23:16:32.5473506+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;title&quot;: &quot;Activity 12&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T00:16:32.5473508+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;title&quot;: &quot;Activity 13&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T01:16:32.547351+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;title&quot;: &quot;Activity 14&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T02:16:32.5473512+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;title&quot;: &quot;Activity 15&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T03:16:32.5473514+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;title&quot;: &quot;Activity 16&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T04:16:32.5473515+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;title&quot;: &quot;Activity 17&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T05:16:32.5473517+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;title&quot;: &quot;Activity 18&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T06:16:32.547352+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;title&quot;: &quot;Activity 19&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T07:16:32.5473522+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;title&quot;: &quot;Activity 20&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T08:16:32.5473524+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;title&quot;: &quot;Activity 21&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T09:16:32.5473526+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;title&quot;: &quot;Activity 22&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T10:16:32.5473528+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;title&quot;: &quot;Activity 23&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T11:16:32.547353+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;title&quot;: &quot;Activity 24&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T12:16:32.5473531+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;title&quot;: &quot;Activity 25&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T13:16:32.5473533+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;title&quot;: &quot;Activity 26&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T14:16:32.5473535+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;title&quot;: &quot;Activity 27&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T15:16:32.5473537+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;title&quot;: &quot;Activity 28&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T16:16:32.5473539+00:00&quot;,
+    &quot;completed&quot;: true
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;title&quot;: &quot;Activity 29&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T17:16:32.5473541+00:00&quot;,
+    &quot;completed&quot;: false
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;title&quot;: &quot;Activity 30&quot;,
+    &quot;dueDate&quot;: &quot;2026-11-26T18:16:32.5473543+00:00&quot;,
+    &quot;completed&quot;: true
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /api/v1/activities - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /api/v1/Activities - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /api/v1/Activities</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://fakerestapi.azurewebsites.net/api/v1/Activities
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/activities/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Activities/{id} - happy path</span>
+      <span class="meta">happy · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Activities/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Activity 1&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T13:16:32.6690879+00:00&quot;,
+  &quot;completed&quot;: false
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/activities/{id} - olmayan kaynak (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Activities/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Activities/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 56ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.4&quot;,
+  &quot;title&quot;: &quot;Not Found&quot;,
+  &quot;status&quot;: 404,
+  &quot;traceId&quot;: &quot;00-80a78ed88ca65f4ca36f554dcaea246d-15b0263995c44b40-00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/activities/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Activities/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 156ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Activities/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 154ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-c15adf80b9cf9c43b0cd0e596629692f-266f639162443c47-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/activities/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Activities/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Activities/1
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/activities/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Activities/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Activities/abc
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-2c521216a7469a41863f25f09cc7d421-fc95cba5dfb2cc45-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/activities/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Activities/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Activities/
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;dueDate&quot;: &quot;2026-11-25T12:16:32.409Z&quot;,
+  &quot;completed&quot;: true
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/activities/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Activities/{id} - happy path</span>
+      <span class="meta">happy · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Activities/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/activities/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Activities/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Activities/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-eed2bf2f4d294b4cb7f088507316a47e-1111e615c90e2849-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/activities/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Activities/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Activities/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Activities/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 59ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors - happy path</span>
+      <span class="meta">happy · 68ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 1&quot;,
+    &quot;lastName&quot;: &quot;Last Name 1&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 2&quot;,
+    &quot;lastName&quot;: &quot;Last Name 2&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 3&quot;,
+    &quot;lastName&quot;: &quot;Last Name 3&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 4&quot;,
+    &quot;lastName&quot;: &quot;Last Name 4&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;idBook&quot;: 2,
+    &quot;firstName&quot;: &quot;First Name 5&quot;,
+    &quot;lastName&quot;: &quot;Last Name 5&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;idBook&quot;: 2,
+    &quot;firstName&quot;: &quot;First Name 6&quot;,
+    &quot;lastName&quot;: &quot;Last Name 6&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 7&quot;,
+    &quot;lastName&quot;: &quot;Last Name 7&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 8&quot;,
+    &quot;lastName&quot;: &quot;Last Name 8&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;idBook&quot;: 3,
+    &quot;firstName&quot;: &quot;First Name 9&quot;,
+    &quot;lastName&quot;: &quot;Last Name 9&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 10&quot;,
+    &quot;lastName&quot;: &quot;Last Name 10&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 11&quot;,
+    &quot;lastName&quot;: &quot;Last Name 11&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;idBook&quot;: 4,
+    &quot;firstName&quot;: &quot;First Name 12&quot;,
+    &quot;lastName&quot;: &quot;Last Name 12&quot;
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;idBook&quot;: 5,
+    &quot;firstName&quot;: &quot;First Name 13&quot;,
+    &quot;lastName&quot;: &quot;Last Name 13&quot;
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;idBook&quot;: 5,
+    &quot;firstName&quot;: &quot;First Name 14&quot;,
+    &quot;lastName&quot;: &quot;Last Name 14&quot;
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;idBook&quot;: 5,
+    &quot;firstName&quot;: &quot;First Name 15&quot;,
+    &quot;lastName&quot;: &quot;Last Name 15&quot;
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 16&quot;,
+    &quot;lastName&quot;: &quot;Last Name 16&quot;
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 17&quot;,
+    &quot;lastName&quot;: &quot;Last Name 17&quot;
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 18&quot;,
+    &quot;lastName&quot;: &quot;Last Name 18&quot;
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;idBook&quot;: 6,
+    &quot;firstName&quot;: &quot;First Name 19&quot;,
+    &quot;lastName&quot;: &quot;Last Name 19&quot;
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 20&quot;,
+    &quot;lastName&quot;: &quot;Last Name 20&quot;
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 21&quot;,
+    &quot;lastName&quot;: &quot;Last Name 21&quot;
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;idBook&quot;: 7,
+    &quot;firstName&quot;: &quot;First Name 22&quot;,
+    &quot;lastName&quot;: &quot;Last Name 22&quot;
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 23&quot;,
+    &quot;lastName&quot;: &quot;Last Name 23&quot;
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 24&quot;,
+    &quot;lastName&quot;: &quot;Last Name 24&quot;
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 25&quot;,
+    &quot;lastName&quot;: &quot;Last Name 25&quot;
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;idBook&quot;: 8,
+    &quot;firstName&quot;: &quot;First Name 26&quot;,
+    &quot;lastName&quot;: &quot;Last Name 26&quot;
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 27&quot;,
+    &quot;lastName&quot;: &quot;Last Name 27&quot;
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 28&quot;,
+    &quot;lastName&quot;: &quot;Last Name 28&quot;
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 29&quot;,
+    &quot;lastName&quot;: &quot;Last Name 29&quot;
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;idBook&quot;: 9,
+    &quot;firstName&quot;: &quot;First Name 30&quot;,
+    &quot;lastName&quot;: &quot;Last Name 30&quot;
+  },
+  {
+    &quot;id&quot;: 31,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 31&quot;,
+    &quot;lastName&quot;: &quot;Last Name 31&quot;
+  },
+  {
+    &quot;id&quot;: 32,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 32&quot;,
+    &quot;lastName&quot;: &quot;Last Name 32&quot;
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 33&quot;,
+    &quot;lastName&quot;: &quot;Last Name 33&quot;
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;idBook&quot;: 10,
+    &quot;firstName&quot;: &quot;First Name 34&quot;,
+    &quot;lastName&quot;: &quot;Last Name 34&quot;
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 35&quot;,
+    &quot;lastName&quot;: &quot;Last Name 35&quot;
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 36&quot;,
+    &quot;lastName&quot;: &quot;Last Name 36&quot;
+  },
+  {
+    &quot;id&quot;: 37,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 37&quot;,
+    &quot;lastName&quot;: &quot;Last Name 37&quot;
+  },
+  {
+    &quot;id&quot;: 38,
+    &quot;idBook&quot;: 11,
+    &quot;firstName&quot;: &quot;First Name 38&quot;,
+    &quot;lastName&quot;: &quot;Last Name 38&quot;
+  },
+  {
+    &quot;id&quot;: 39,
+    &quot;idBook&quot;: 12,
+    &quot;firstName&quot;: &quot;First Name 39&quot;,
+    &quot;lastName&quot;: &quot;Last Name 39&quot;
+  },
+  {
+    &quot;id&quot;: 40,
+    &quot;idBook&quot;: 12,
+    &quot;firstName&quot;: &quot;First Name 40&quot;,
+    &quot;lastName&quot;: &quot;Last Name 40&quot;
+  },
+  {
+    &quot;id&quot;: 41,
+    &quot;idBook&quot;: 13,
+    &quot;firstName&quot;: &quot;First Name 41&quot;,
+    &quot;lastName&quot;: &quot;Last Name 41&quot;
+  },
+  {
+    &quot;id&quot;: 42,
+    &quot;idBook&quot;: 13,
+    &quot;firstName&quot;: &quot;First Name 42&quot;,
+    &quot;lastName&quot;: &quot;Last Name 42&quot;
+  },
+  {
+    &quot;id&quot;: 43,
+    &quot;idBook&quot;: 13,
+    &quot;firstName&quot;: &quot;First Name 43&quot;,
+    &quot;lastName&quot;: &quot;Last Name 43&quot;
+  },
+  {
+    &quot;id&quot;: 44,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 44&quot;,
+    &quot;lastName&quot;: &quot;Last Name 44&quot;
+  },
+  {
+    &quot;id&quot;: 45,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 45&quot;,
+    &quot;lastName&quot;: &quot;Last Name 45&quot;
+  },
+  {
+    &quot;id&quot;: 46,
+    &quot;idBook&quot;: 14,
+    &quot;firstName&quot;: &quot;First Name 46&quot;,
+    &quot;lastName&quot;: &quot;Last Name 46&quot;
+  },
+  {
+    &quot;id&quot;: 47,
+    &quot;idBook&quot;: 15,
+    &quot;firstName&quot;: &quot;First Name 47&quot;,
+    &quot;lastName&quot;: &quot;Last Name 47&quot;
+  },
+  {
+    &quot;id&quot;: 48,
+    &quot;idBook&quot;: 15,
+    &quot;firstName&quot;: &quot;First Name 48&quot;,
+   
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /api/v1/authors - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /api/v1/Authors - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /api/v1/Authors</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://fakerestapi.azurewebsites.net/api/v1/Authors
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/authors/books/{idbook} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/authors/books/{idBook} - happy path</span>
+      <span class="meta">happy · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/authors/books/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 1&quot;,
+    &quot;lastName&quot;: &quot;Last Name 1&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 2&quot;,
+    &quot;lastName&quot;: &quot;Last Name 2&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;idBook&quot;: 1,
+    &quot;firstName&quot;: &quot;First Name 3&quot;,
+    &quot;lastName&quot;: &quot;Last Name 3&quot;
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/authors/books/{idbook} - geçersiz karakter (idbook)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/authors/books/{idBook} - geçersiz karakter (idBook)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/authors/books/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 57ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-a175b483cf6ba845a21e55b05435b185-dd79acb793830248-00&quot;,
+  &quot;errors&quot;: {
+    &quot;idBook&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/authors/books/{idbook} - id gönderilmedi (idbook)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/authors/books/{idBook} - id gönderilmedi (idBook)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/authors/books/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;First Name 1&quot;,
+  &quot;lastName&quot;: &quot;Last Name 1&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/{id} - olmayan kaynak (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 62ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 62ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.4&quot;,
+  &quot;title&quot;: &quot;Not Found&quot;,
+  &quot;status&quot;: 404,
+  &quot;traceId&quot;: &quot;00-f28f15c29bfb124f972895f6a95fb8bc-efc4b1dabda4dc48-00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/authors/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Authors/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Authors/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-4ef9531f8af90143a10d960d5fb23812-190c1b618a337f43-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/authors/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Authors/{id} - happy path</span>
+      <span class="meta">happy · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Authors/1
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/authors/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Authors/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 62ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Authors/abc
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 400 Bad Request · 61ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-08c40953a3dc1b42b89077492006f5eb-041b874380ae9247-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/authors/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Authors/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 62ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Authors/
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;firstName&quot;: &quot;test&quot;,
+  &quot;lastName&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 62ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/authors/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Authors/{id} - happy path</span>
+      <span class="meta">happy · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Authors/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 56ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/authors/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Authors/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Authors/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-6db39232d8bc9a4c8f85dd883c669e50-f7516bb55baaa743-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/authors/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Authors/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 77ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Authors/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Authors/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 77ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/books - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Books - happy path</span>
+      <span class="meta">happy · 69ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Books</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Books
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 66ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Book 1&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 100,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-24T12:16:34.610937+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;Book 2&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 200,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-23T12:16:34.6109462+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;title&quot;: &quot;Book 3&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 300,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-22T12:16:34.6109533+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;title&quot;: &quot;Book 4&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 400,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-21T12:16:34.6109598+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;title&quot;: &quot;Book 5&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 500,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-20T12:16:34.6109672+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;title&quot;: &quot;Book 6&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 600,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-19T12:16:34.6109739+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;Book 7&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 700,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-18T12:16:34.610981+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;title&quot;: &quot;Book 8&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 800,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-17T12:16:34.6109876+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;title&quot;: &quot;Book 9&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 900,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;publishDate&quot;: &quot;2026-11-16T12:16:34.6109947+00:00&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;title&quot;: &quot;Book 10&quot;,
+    &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+    &quot;pageCount&quot;: 1000,
+    &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /api/v1/books - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /api/v1/Books - happy path</span>
+      <span class="meta">happy · 79ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /api/v1/Books</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://fakerestapi.azurewebsites.net/api/v1/Books
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.410Z&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 74ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.41Z&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/books/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Books/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Books/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Book 1&quot;,
+  &quot;description&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+  &quot;pageCount&quot;: 100,
+  &quot;excerpt&quot;: &quot;Lorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\nLorem lorem lorem. Lorem lorem lorem. Lorem lorem lorem.\n&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-24T12:16:34.7647049+00:00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/books/{id} - olmayan kaynak (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Books/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Books/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.4&quot;,
+  &quot;title&quot;: &quot;Not Found&quot;,
+  &quot;status&quot;: 404,
+  &quot;traceId&quot;: &quot;00-bca115589d0a2542b132e3f3dbba9df3-d5d3191341921646-00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/books/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Books/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Books/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 56ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-00c0cbe04a37714c928289f2703181ac-98266023f89a8e4f-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/books/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Books/{id} - happy path</span>
+      <span class="meta">happy · 67ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Books/1
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.410Z&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 66ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.41Z&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/books/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Books/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Books/abc
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.410Z&quot;
+}</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-63676c4620efca428e918da15196dcc4-1dfc310f0a8da14b-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/books/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Books/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Books/
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;test&quot;,
+  &quot;description&quot;: &quot;test&quot;,
+  &quot;pageCount&quot;: 1,
+  &quot;excerpt&quot;: &quot;test&quot;,
+  &quot;publishDate&quot;: &quot;2026-11-25T12:16:32.410Z&quot;
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 60ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/books/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Books/{id} - happy path</span>
+      <span class="meta">happy · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Books/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/books/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Books/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 89ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Books/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 88ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-8bf46ba7808e8c42b2bce52c1607fa66-9142b04ee0c9754c-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/books/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Books/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Books/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Books/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 56ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 1&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;idBook&quot;: 2,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 2&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;idBook&quot;: 3,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 3&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;idBook&quot;: 4,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 4&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;idBook&quot;: 5,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 5&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;idBook&quot;: 6,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 6&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;idBook&quot;: 7,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 7&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;idBook&quot;: 8,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 8&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;idBook&quot;: 9,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 9&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;idBook&quot;: 10,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 10&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;idBook&quot;: 11,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 11&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;idBook&quot;: 12,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 12&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;idBook&quot;: 13,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 13&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;idBook&quot;: 14,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 14&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;idBook&quot;: 15,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 15&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;idBook&quot;: 16,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 16&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;idBook&quot;: 17,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 17&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;idBook&quot;: 18,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 18&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;idBook&quot;: 19,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 19&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;idBook&quot;: 20,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 20&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;idBook&quot;: 21,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 21&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 22,
+    &quot;idBook&quot;: 22,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 22&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;idBook&quot;: 23,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 23&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;idBook&quot;: 24,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 24&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;idBook&quot;: 25,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 25&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;idBook&quot;: 26,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 26&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;idBook&quot;: 27,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 27&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;idBook&quot;: 28,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 28&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;idBook&quot;: 29,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 29&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 30,
+    &quot;idBook&quot;: 30,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 30&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 31,
+    &quot;idBook&quot;: 31,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 31&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 32,
+    &quot;idBook&quot;: 32,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 32&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;idBook&quot;: 33,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 33&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;idBook&quot;: 34,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 34&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;idBook&quot;: 35,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 35&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;idBook&quot;: 36,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 36&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 37,
+    &quot;idBook&quot;: 37,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 37&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 38,
+    &quot;idBook&quot;: 38,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 38&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 39,
+    &quot;idBook&quot;: 39,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 39&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 40,
+    &quot;idBook&quot;: 40,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 40&amp;w=250&amp;h=350&quot;
+  },
+  {
+    &quot;id&quot;: 41,
+    &quot;id
+… (kısaltıldı)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /api/v1/coverphotos - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /api/v1/CoverPhotos - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /api/v1/CoverPhotos</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/books/covers/{idbook} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/books/covers/{idBook} - happy path</span>
+      <span class="meta">happy · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/books/covers/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;idBook&quot;: 1,
+    &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 1&amp;w=250&amp;h=350&quot;
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/books/covers/{idbook} - geçersiz karakter (idbook)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/books/covers/{idBook} - geçersiz karakter (idBook)</span>
+      <span class="meta">negative · 72ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/books/covers/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 71ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-b1b4e6c40a695746aa27ed68df845499-53cb339ef585ac4a-00&quot;,
+  &quot;errors&quot;: {
+    &quot;idBook&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/books/covers/{idbook} - id gönderilmedi (idbook)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/books/covers/{idBook} - id gönderilmedi (idBook)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/books/covers/{idBook}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/books/covers/
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/{id} - happy path</span>
+      <span class="meta">happy · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;https://placeholdit.imgix.net/~text?txtsize=33&amp;txt=Book 1&amp;w=250&amp;h=350&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/{id} - olmayan kaynak (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.4&quot;,
+  &quot;title&quot;: &quot;Not Found&quot;,
+  &quot;status&quot;: 404,
+  &quot;traceId&quot;: &quot;00-0924e0fdada5ea48935401ef26be4ee9-422fd4a10817d449-00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/coverphotos/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/CoverPhotos/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 61ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-74680870f1cb654a830c69fbf7b231b4-7982bd3ee3c88c4f-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/coverphotos/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/CoverPhotos/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 60ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/coverphotos/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/CoverPhotos/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 61ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-d17c293d126c5747baec55d91b9d5865-33bde4a077954c4a-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/coverphotos/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/CoverPhotos/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;idBook&quot;: 1,
+  &quot;url&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/coverphotos/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/CoverPhotos/{id} - happy path</span>
+      <span class="meta">happy · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/coverphotos/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/CoverPhotos/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-1fda27d6db0d654ba21b1da3aaf9b9c4-e858263bf705b942-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/coverphotos/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/CoverPhotos/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 70ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/CoverPhotos/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/CoverPhotos/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 70ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/users - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Users - happy path</span>
+      <span class="meta">happy · 72ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Users</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Users
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 71ms</h4><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;userName&quot;: &quot;User 1&quot;,
+    &quot;password&quot;: &quot;Password1&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;userName&quot;: &quot;User 2&quot;,
+    &quot;password&quot;: &quot;Password2&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;userName&quot;: &quot;User 3&quot;,
+    &quot;password&quot;: &quot;Password3&quot;
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;userName&quot;: &quot;User 4&quot;,
+    &quot;password&quot;: &quot;Password4&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;userName&quot;: &quot;User 5&quot;,
+    &quot;password&quot;: &quot;Password5&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;userName&quot;: &quot;User 6&quot;,
+    &quot;password&quot;: &quot;Password6&quot;
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;userName&quot;: &quot;User 7&quot;,
+    &quot;password&quot;: &quot;Password7&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;userName&quot;: &quot;User 8&quot;,
+    &quot;password&quot;: &quot;Password8&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;userName&quot;: &quot;User 9&quot;,
+    &quot;password&quot;: &quot;Password9&quot;
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;userName&quot;: &quot;User 10&quot;,
+    &quot;password&quot;: &quot;Password10&quot;
+  }
+]</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="post /api/v1/users - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">POST /api/v1/Users - happy path</span>
+      <span class="meta">happy · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ POST /api/v1/Users</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>POST https://fakerestapi.azurewebsites.net/api/v1/Users
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 58ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/users/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Users/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Users/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;User 1&quot;,
+  &quot;password&quot;: &quot;Password1&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/users/{id} - olmayan kaynak (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Users/{id} - olmayan kaynak (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Users/999999999
+content-type: application/json</pre></div>
+      <div><h4>Response: 404 Not Found · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.4&quot;,
+  &quot;title&quot;: &quot;Not Found&quot;,
+  &quot;status&quot;: 404,
+  &quot;traceId&quot;: &quot;00-561c4d13be14e04881b58d1d645dc0f5-e0d8445a71d8494f-00&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="get /api/v1/users/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">GET /api/v1/Users/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ GET /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>GET https://fakerestapi.azurewebsites.net/api/v1/Users/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-6eb31d12e79ac44899cf383ecce015ff-dabad885111efa4e-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/users/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Users/{id} - happy path</span>
+      <span class="meta">happy · 60ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Users/1
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 200 OK · 59ms</h4><pre>{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/users/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Users/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Users/abc
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 400 Bad Request · 58ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-410c266db4301d49a231f3d991c48add-785bf53e0a0cff4a-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="put /api/v1/users/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">PUT /api/v1/Users/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ PUT /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>PUT https://fakerestapi.azurewebsites.net/api/v1/Users/
+content-type: application/json
+
+{
+  &quot;id&quot;: 1,
+  &quot;userName&quot;: &quot;test&quot;,
+  &quot;password&quot;: &quot;test&quot;
+}</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/users/{id} - happy path">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Users/{id} - happy path</span>
+      <span class="meta">happy · 57ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Users/1
+content-type: application/json</pre></div>
+      <div><h4>Response: 200 OK · 57ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/users/{id} - geçersiz karakter (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Users/{id} - geçersiz karakter (id)</span>
+      <span class="meta">negative · 59ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Users/abc
+content-type: application/json</pre></div>
+      <div><h4>Response: 400 Bad Request · 59ms</h4><pre>{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc7231#section-6.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;traceId&quot;: &quot;00-97ed93a24bfb894da3d630e8f34d4c3d-fce064879548864f-00&quot;,
+  &quot;errors&quot;: {
+    &quot;id&quot;: [
+      &quot;The value &#39;abc&#39; is not valid.&quot;
+    ]
+  }
+}</pre></div>
+    </div>
+  </div>
+  </details>
+  <details class="sc" data-status="PASS" data-text="delete /api/v1/users/{id} - id gönderilmedi (id)">
+    <summary>
+      <span class="badge b-pass">PASS</span>
+      <span class="name">DELETE /api/v1/Users/{id} - id gönderilmedi (id)</span>
+      <span class="meta">negative · 58ms</span>
+    </summary>
+    
+  <div class="step">
+    <div class="stepname">✓ DELETE /api/v1/Users/{id}</div>
+    
+    <div class="cols">
+      <div><h4>Request</h4><pre>DELETE https://fakerestapi.azurewebsites.net/api/v1/Users/
+content-type: application/json</pre></div>
+      <div><h4>Response: 405 Method Not Allowed · 58ms</h4><pre>(boş gövde)</pre></div>
+    </div>
+  </div>
+  </details>
+</div>
+<script>
+  var status = 'ALL';
+  var q = document.getElementById('q');
+  function apply() {
+    var t = q.value.toLowerCase();
+    document.querySelectorAll('.sc').forEach(function (el) {
+      var okS = status === 'ALL' || el.dataset.status === status;
+      var okT = !t || el.dataset.text.indexOf(t) > -1;
+      el.style.display = okS && okT ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt').forEach(function (b) {
+    b.onclick = function () {
+      status = b.dataset.s;
+      document.querySelectorAll('.flt').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      apply();
+    };
+  });
+  q.oninput = apply;
+</script>
+</body>
+</html>

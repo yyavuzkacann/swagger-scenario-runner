@@ -1,0 +1,21 @@
+{
+  "name": "GET /store/order/{orderId} - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "GET /store/order/{orderId}",
+      "method": "GET",
+      "path": "/store/order/1",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

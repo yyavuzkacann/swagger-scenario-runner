@@ -1,0 +1,20 @@
+{
+  "name": "POST /pet/{petId}/uploadImage - id gönderilmedi (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "POST /pet/{petId}/uploadImage",
+      "method": "POST",
+      "path": "/pet//uploadImage",
+      "query": {},
+      "body": "test",
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "DELETE /pet/{petId} - geçersiz karakter (petId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "DELETE /pet/{petId}",
+      "method": "DELETE",
+      "path": "/pet/abc",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404
+        ]
+      }
+    }
+  ]
+}

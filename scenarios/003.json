@@ -1,0 +1,33 @@
+{
+  "name": "PUT /pet - zorunlu alan eksik (photoUrls)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "PUT /pet",
+      "method": "PUT",
+      "path": "/pet",
+      "query": {},
+      "body": {
+        "id": 10,
+        "name": "doggie",
+        "category": {
+          "id": 1,
+          "name": "Dogs"
+        },
+        "tags": [
+          {
+            "id": 1,
+            "name": "test"
+          }
+        ],
+        "status": "available"
+      },
+      "expect": {
+        "status": [
+          400,
+          422
+        ]
+      }
+    }
+  ]
+}

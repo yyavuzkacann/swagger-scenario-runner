@@ -1,0 +1,19 @@
+{
+  "name": "GET /store/order/{orderId} - id gönderilmedi (orderId)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "GET /store/order/{orderId}",
+      "method": "GET",
+      "path": "/store/order/",
+      "query": {},
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

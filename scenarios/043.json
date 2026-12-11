@@ -1,0 +1,21 @@
+{
+  "name": "GET /user/{username} - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "GET /user/{username}",
+      "method": "GET",
+      "path": "/user/test",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}

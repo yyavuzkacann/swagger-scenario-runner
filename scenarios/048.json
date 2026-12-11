@@ -1,0 +1,29 @@
+{
+  "name": "PUT /user/{username} - id gönderilmedi (username)",
+  "type": "negative",
+  "steps": [
+    {
+      "name": "PUT /user/{username}",
+      "method": "PUT",
+      "path": "/user/",
+      "query": {},
+      "body": {
+        "id": 10,
+        "username": "theUser",
+        "firstName": "John",
+        "lastName": "James",
+        "email": "john@email.com",
+        "password": "12345",
+        "phone": "12345",
+        "userStatus": 1
+      },
+      "expect": {
+        "status": [
+          400,
+          404,
+          405
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "GET /store/inventory - happy path",
+  "type": "happy",
+  "steps": [
+    {
+      "name": "GET /store/inventory",
+      "method": "GET",
+      "path": "/store/inventory",
+      "query": {},
+      "expect": {
+        "status": [
+          200,
+          201,
+          202,
+          204
+        ],
+        "maxMs": 3000
+      }
+    }
+  ]
+}
